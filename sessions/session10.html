@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTicket | Session 10 - Final Project</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --bg-color: #0b1120;
+            --card-bg: #1e293b;
+            --card-hover: #27354f;
+            --code-bg: #020617;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-cyan: #22d3ee;
+            --accent-blue: #3b82f6;
+            --accent-pink: #ec4899;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --border-color: #334155;
+            
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-code: 'Consolas', 'Monaco', monospace;
+            
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 2.2rem; text-align: center; }
+        h2 { font-size: 1.8rem; color: var(--accent-cyan); border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; margin-top: 1.5rem; }
+        h3 { font-size: 1.4rem; color: var(--accent-blue); margin-top: 1.5rem; }
+        h4 { font-size: 1.2rem; color: var(--text-main); }
+        
+        p { margin-bottom: 1.2rem; }
+        ul, ol { margin-bottom: 1.2rem; padding-left: 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+        
+        strong { color: var(--accent-cyan); font-weight: 600; }
+        em { color: var(--accent-pink); font-style: normal; }
+
+        code:not(pre code) {
+            background: rgba(34, 211, 238, 0.1);
+            color: var(--accent-cyan);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-size: 0.9em;
+        }
+
+        /* --- LAYOUT --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(180deg, #0f172a 0%, var(--bg-color) 100%);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .logo-container { margin-bottom: 1.5rem; }
+        .logo-container img { max-width: 250px; height: auto; }
+        
+        .course-title {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- CARDS --- */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-blue));
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            border-color: #475569;
+        }
+        .card:hover::before { opacity: 1; }
+
+        /* --- CODE BLOCKS --- */
+        .code-window {
+            background-color: var(--code-bg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin: 1.5rem 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .code-header {
+            background-color: #0f172a;
+            padding: 0.6rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mac-dots { display: flex; gap: 6px; }
+        .mac-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #f59e0b; }
+        .dot-green { background-color: #10b981; }
+
+        .btn-copy {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-sans);
+            font-weight: 600;
+        }
+
+        .btn-copy:hover {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            background: rgba(34, 211, 238, 0.1);
+        }
+        .btn-copy.copied {
+            background: var(--accent-green);
+            color: #fff;
+            border-color: var(--accent-green);
+        }
+
+        pre { padding: 1.5rem; overflow-x: auto; margin: 0; }
+        pre code {
+            font-family: var(--font-code);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        /* Syntax Highlighting */
+        .sy-tag { color: #f472b6; } /* Pink */
+        .sy-attr { color: #fbbf24; } /* Yellow */
+        .sy-val { color: #34d399; } /* Green */
+        .sy-class { color: #60a5fa; } /* Blue */
+        .sy-prop { color: #38bdf8; } /* Cyan */
+        .sy-num { color: #c084fc; } /* Purple */
+        .sy-cmt { color: #64748b; font-style: italic; } /* Gray */
+
+        /* --- INTERACTIVE ELEMENTS --- */
+        .btn {
+            background-color: var(--accent-blue);
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-sans);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover { background-color: var(--accent-cyan); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(34, 211, 238, 0.3); }
+
+        .btn-hint {
+            background: transparent;
+            border: 1px solid var(--accent-yellow);
+            color: var(--accent-yellow);
+            margin-top: 0.5rem;
+        }
+        .btn-hint:hover { background: var(--accent-yellow); color: #000; }
+
+        .hint-content {
+            display: none;
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 3px solid var(--accent-yellow);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 6px 6px 0;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .collapsible-btn {
+            background: transparent;
+            color: var(--accent-cyan);
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 0;
+            width: 100%;
+            text-align: left;
+            margin-top: 0.5rem;
+        }
+        .collapsible-btn::before { content: '▶'; font-size: 0.8em; transition: transform 0.2s; }
+        .collapsible-btn.active::before { transform: rotate(90deg); }
+
+        .collapsible-content {
+            display: none;
+            padding: 1rem;
+            background-color: #0f172a;
+            border-left: 2px solid var(--accent-cyan);
+            border-radius: 0 0 8px 0;
+            margin-top: 0.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- VISUALS & DEMOS --- */
+        .diagram-box {
+            background-color: var(--code-bg);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: auto;
+        }
+
+        .interactive-demo {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .demo-controls button {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .demo-controls button.active { background: var(--accent-blue); border-color: var(--accent-blue); }
+
+        /* The Demo Website Layout */
+        .demo-website {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid #334155;
+            border-radius: 8px;
+            background: #ffffff;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            color: #0f172a;
+        }
+
+        .dw-header {
+            background: #3b82f6; color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .dw-nav { display: flex; gap: 10px; }
+        .dw-nav div { width: 40px; height: 10px; background: rgba(255,255,255,0.5); border-radius: 4px; }
+        
+        .dw-hero { background: #f1f5f9; padding: 40px 20px; text-align: center; }
+        .dw-hero-title { width: 60%; height: 20px; background: #cbd5e1; margin: 0 auto 10px; border-radius: 4px; }
+        .dw-hero-text { width: 40%; height: 10px; background: #e2e8f0; margin: 0 auto; border-radius: 4px; }
+
+        .dw-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 20px;
+            transition: all 0.4s;
+        }
+        .dw-card { background: #e2e8f0; height: 100px; border-radius: 6px; border: 1px solid #cbd5e1; }
+        
+        .dw-footer { background: #1e293b; height: 40px; }
+
+        /* Mobile specific styles for the demo */
+        .demo-website.mobile-view .dw-header { flex-direction: column; gap: 10px; }
+        .demo-website.mobile-view .dw-grid { grid-template-columns: 1fr; }
+
+        /* --- EXERCISES & CHALLENGES --- */
+        .exercise-box {
+            background-color: rgba(59, 130, 246, 0.05);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .challenge-box {
+            background-color: rgba(236, 72, 153, 0.05);
+            border-left: 4px solid var(--accent-pink);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        /* --- NAVIGATION & FOOTER --- */
+        .session-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-btn {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        .nav-btn:hover { background-color: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+        .nav-btn.disabled { opacity: 0.5; pointer-events: none; }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            background-color: #020617;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            h1 { font-size: 1.8rem; }
+            .session-nav { flex-direction: column; gap: 1rem; }
+            .nav-btn { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="../logo.png" alt="TechTicket Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'250\' height=\'60\'><text x=\'10\' y=\'45\' font-family=\'Arial\' font-size=\'35\' font-weight=\'bold\' fill=\'%2306b6d4\'><tspan fill=\'%23f8fafc\'&gt;Tech&lt;/tspan&gt;Ticket</text></svg>'">
+        </div>
+        <div class="course-title">CSS Fundamentals and Modern Layouts</div>
+        <h1>Session 10 — Final Project: Building a Responsive Animated Website</h1>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>🎯 Session Overview</h2>
+            <p>Welcome to the Grand Finale! Over the past 9 sessions, you have gathered an amazing toolkit of CSS superpowers. Today, you will combine all of them to build a complete, professional, responsive personal website from scratch.</p>
+            <p>By the end of this session, you will be able to:</p>
+            <ul>
+                <li>Combine HTML and CSS to build a complete multi-section website.</li>
+                <li>Create structured, modern layouts using <strong>Flexbox</strong> and <strong>Grid</strong>.</li>
+                <li>Design responsive layouts that adapt perfectly to mobile phones and desktops.</li>
+                <li>Apply smooth hover effects and animations to bring your site to life.</li>
+                <li>Organize and style your code like a professional front-end engineer.</li>
+            </ul>
+        </section>
+
+        <section class="card" style="border-left: 4px solid var(--accent-yellow);">
+            <h2 style="color: var(--accent-yellow); border-bottom-color: var(--border-color);">⏪ The Ultimate Course Recap</h2>
+            <p>Before we start building, let's look at the puzzle pieces we have collected:</p>
+            <ul>
+                <li><strong>Selectors & Specificity:</strong> Targeting elements accurately using classes (<code>.box</code>) and IDs (<code>#header</code>).</li>
+                <li><strong>Typography & Colors:</strong> Making text readable and beautiful with Google Fonts, HEX codes, and RGBA.</li>
+                <li><strong>The Box Model:</strong> Controlling space using Margin (outside) and Padding (inside).</li>
+                <li><strong>Flexbox:</strong> Aligning items beautifully in rows (like Navigation bars).</li>
+                <li><strong>Grid:</strong> Creating complex 2D layouts (like Image Galleries and Page Sections).</li>
+                <li><strong>Responsive Design:</strong> Using <code>@media</code> queries to change the layout on mobile phones.</li>
+                <li><strong>Animations:</strong> Using <code>transition</code> and <code>@keyframes</code> for smooth visual effects.</li>
+            </ul>
+            <p>Real websites don't just use one of these features—they use <em>all of them together</em>.</p>
+        </section>
+
+        <section class="card">
+            <h2>📐 Layout Planning: The Blueprint</h2>
+            <p>Before writing a single line of code, professional developers sketch out a wireframe. Our personal website will have 4 main sections:</p>
+            
+            <div class="diagram-box">
+                <svg viewBox="0 0 400 300" width="100%" height="auto">
+                    <rect x="10" y="10" width="380" height="280" rx="6" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                    
+                    <rect x="20" y="20" width="360" height="40" fill="#3b82f6" fill-opacity="0.2" stroke="#3b82f6" stroke-width="2"/>
+                    <text x="200" y="45" fill="#3b82f6" font-weight="bold" text-anchor="middle" font-family="sans-serif">Header & Navigation (Flexbox)</text>
+                    
+                    <rect x="20" y="70" width="360" height="60" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="2"/>
+                    <text x="200" y="105" fill="#10b981" font-weight="bold" text-anchor="middle" font-family="sans-serif">About Me (Flexbox: Text + Image)</text>
+                    
+                    <rect x="20" y="140" width="360" height="100" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="200" y="165" fill="#f59e0b" font-weight="bold" text-anchor="middle" font-family="sans-serif">My Projects (CSS Grid)</text>
+                    <rect x="30" y="180" width="100" height="50" fill="#f59e0b" fill-opacity="0.4"/>
+                    <rect x="150" y="180" width="100" height="50" fill="#f59e0b" fill-opacity="0.4"/>
+                    <rect x="270" y="180" width="100" height="50" fill="#f59e0b" fill-opacity="0.4"/>
+
+                    <rect x="20" y="250" width="360" height="30" fill="#ec4899" fill-opacity="0.2" stroke="#ec4899" stroke-width="2"/>
+                    <text x="200" y="270" fill="#ec4899" font-weight="bold" text-anchor="middle" font-family="sans-serif">Footer</text>
+                </svg>
+            </div>
+            
+            <p><strong>The Strategy:</strong> We use <strong>Flexbox</strong> for 1-dimensional layouts (like spacing out the logo and nav links). We use <strong>CSS Grid</strong> for 2-dimensional layouts (like a grid of project cards).</p>
+        </section>
+
+        <section class="card">
+            <h2>🏗️ Step 1: The Semantic HTML Structure</h2>
+            <p>We start by writing clean, semantic HTML to build the skeleton of our blueprint.</p>
+            
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="mac-dot dot-red"></div><div class="mac-dot dot-yellow"></div><div class="mac-dot dot-green"></div></div>
+                    <span style="color: var(--text-muted); font-family: var(--font-code); font-size: 0.85rem;">index.html</span>
+                    <button class="btn-copy" onclick="copyCode('code-html', this)">Copy Code</button>
+                </div>
+<pre id="code-html"><code><span class="sy-tag">&lt;body&gt;</span>
+  <span class="sy-cmt">&lt;!-- HEADER SECTION --&gt;</span>
+  <span class="sy-tag">&lt;header&gt;</span>
+    <span class="sy-tag">&lt;h1</span> <span class="sy-attr">class</span>=<span class="sy-val">"logo"</span><span class="sy-tag">&gt;</span>Alex's Portfolio<span class="sy-tag">&lt;/h1&gt;</span>
+    <span class="sy-tag">&lt;nav&gt;</span>
+      <span class="sy-tag">&lt;a</span> <span class="sy-attr">href</span>=<span class="sy-val">"#about"</span><span class="sy-tag">&gt;</span>About<span class="sy-tag">&lt;/a&gt;</span>
+      <span class="sy-tag">&lt;a</span> <span class="sy-attr">href</span>=<span class="sy-val">"#projects"</span><span class="sy-tag">&gt;</span>Projects<span class="sy-tag">&lt;/a&gt;</span>
+    <span class="sy-tag">&lt;/nav&gt;</span>
+  <span class="sy-tag">&lt;/header&gt;</span>
+
+  <span class="sy-cmt">&lt;!-- MAIN CONTENT --&gt;</span>
+  <span class="sy-tag">&lt;main&gt;</span>
+    <span class="sy-cmt">&lt;!-- About Section --&gt;</span>
+    <span class="sy-tag">&lt;section</span> <span class="sy-attr">id</span>=<span class="sy-val">"about"</span> <span class="sy-attr">class</span>=<span class="sy-val">"about-section"</span><span class="sy-tag">&gt;</span>
+      <span class="sy-tag">&lt;div</span> <span class="sy-attr">class</span>=<span class="sy-val">"text"</span><span class="sy-tag">&gt;</span>
+        <span class="sy-tag">&lt;h2&gt;</span>Hi, I'm Alex<span class="sy-tag">&lt;/h2&gt;</span>
+        <span class="sy-tag">&lt;p&gt;</span>I love coding, gaming, and design.<span class="sy-tag">&lt;/p&gt;</span>
+      <span class="sy-tag">&lt;/div&gt;</span>
+      <span class="sy-tag">&lt;img</span> <span class="sy-attr">src</span>=<span class="sy-val">"avatar.png"</span> <span class="sy-attr">alt</span>=<span class="sy-val">"Alex"</span><span class="sy-tag">&gt;</span>
+    <span class="sy-tag">&lt;/section&gt;</span>
+
+    <span class="sy-cmt">&lt;!-- Projects Gallery --&gt;</span>
+    <span class="sy-tag">&lt;section</span> <span class="sy-attr">id</span>=<span class="sy-val">"projects"</span><span class="sy-tag">&gt;</span>
+      <span class="sy-tag">&lt;h2&gt;</span>My Projects<span class="sy-tag">&lt;/h2&gt;</span>
+      <span class="sy-tag">&lt;div</span> <span class="sy-attr">class</span>=<span class="sy-val">"grid-gallery"</span><span class="sy-tag">&gt;</span>
+        <span class="sy-tag">&lt;div</span> <span class="sy-attr">class</span>=<span class="sy-val">"card"</span><span class="sy-tag">&gt;</span>Project 1<span class="sy-tag">&lt;/div&gt;</span>
+        <span class="sy-tag">&lt;div</span> <span class="sy-attr">class</span>=<span class="sy-val">"card"</span><span class="sy-tag">&gt;</span>Project 2<span class="sy-tag">&lt;/div&gt;</span>
+        <span class="sy-tag">&lt;div</span> <span class="sy-attr">class</span>=<span class="sy-val">"card"</span><span class="sy-tag">&gt;</span>Project 3<span class="sy-tag">&lt;/div&gt;</span>
+      <span class="sy-tag">&lt;/div&gt;</span>
+    <span class="sy-tag">&lt;/section&gt;</span>
+  <span class="sy-tag">&lt;/main&gt;</span>
+
+  <span class="sy-cmt">&lt;!-- FOOTER --&gt;</span>
+  <span class="sy-tag">&lt;footer&gt;</span>
+    <span class="sy-tag">&lt;p&gt;</span>&amp;copy; 2026 Alex.<span class="sy-tag">&lt;/p&gt;</span>
+  <span class="sy-tag">&lt;/footer&gt;</span>
+<span class="sy-tag">&lt;/body&gt;</span></code></pre>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🎨 Step 2: Styling and Layout (Flexbox & Grid)</h2>
+            <p>Now we apply CSS to position our elements. We will use Flexbox to push the Logo and Navigation apart, and Grid to arrange the project cards.</p>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="mac-dot dot-red"></div><div class="mac-dot dot-yellow"></div><div class="mac-dot dot-green"></div></div>
+                    <span style="color: var(--text-muted); font-family: var(--font-code); font-size: 0.85rem;">style.css</span>
+                    <button class="btn-copy" onclick="copyCode('code-css-layout', this)">Copy Code</button>
+                </div>
+<pre id="code-css-layout"><code><span class="sy-cmt">/* 1. Reset and Typography */</span>
+<span class="sy-class">*</span> { <span class="sy-prop">margin</span>: <span class="sy-num">0</span>; <span class="sy-prop">padding</span>: <span class="sy-num">0</span>; <span class="sy-prop">box-sizing</span>: <span class="sy-val">border-box</span>; }
+<span class="sy-class">body</span> { <span class="sy-prop">font-family</span>: <span class="sy-val">sans-serif</span>; <span class="sy-prop">background-color</span>: <span class="sy-val">#111</span>; <span class="sy-prop">color</span>: <span class="sy-val">white</span>; }
+
+<span class="sy-cmt">/* 2. Header Layout (Flexbox) */</span>
+<span class="sy-class">header</span> {
+  <span class="sy-prop">display</span>: <span class="sy-val">flex</span>;
+  <span class="sy-prop">justify-content</span>: <span class="sy-val">space-between</span>; <span class="sy-cmt">/* Pushes logo left, nav right */</span>
+  <span class="sy-prop">align-items</span>: <span class="sy-val">center</span>; <span class="sy-cmt">/* Centers vertically */</span>
+  <span class="sy-prop">padding</span>: <span class="sy-num">20px</span>;
+  <span class="sy-prop">background-color</span>: <span class="sy-val">#222</span>;
+}
+
+<span class="sy-cmt">/* 3. About Section (Flexbox) */</span>
+<span class="sy-class">.about-section</span> {
+  <span class="sy-prop">display</span>: <span class="sy-val">flex</span>;
+  <span class="sy-prop">align-items</span>: <span class="sy-val">center</span>;
+  <span class="sy-prop">gap</span>: <span class="sy-num">40px</span>;
+  <span class="sy-prop">padding</span>: <span class="sy-num">50px</span>;
+}
+
+<span class="sy-cmt">/* 4. Projects Gallery (CSS Grid) */</span>
+<span class="sy-class">.grid-gallery</span> {
+  <span class="sy-prop">display</span>: <span class="sy-val">grid</span>;
+  <span class="sy-prop">grid-template-columns</span>: <span class="sy-val">1fr 1fr 1fr</span>; <span class="sy-cmt">/* 3 equal columns */</span>
+  <span class="sy-prop">gap</span>: <span class="sy-num">20px</span>;
+  <span class="sy-prop">padding</span>: <span class="sy-num">20px</span>;
+}
+
+<span class="sy-class">.card</span> {
+  <span class="sy-prop">background-color</span>: <span class="sy-val">#333</span>;
+  <span class="sy-prop">padding</span>: <span class="sy-num">30px</span>;
+  <span class="sy-prop">border-radius</span>: <span class="sy-num">8px</span>;
+}</code></pre>
+            </div>
+            
+            <button class="collapsible-btn" onclick="toggleExplanation('explain-layout')">Step-by-Step Code Explanation</button>
+            <div id="explain-layout" class="collapsible-content">
+                <p><strong>Global Reset (<code>*</code>):</strong> We clear default browser margins and set <code>box-sizing: border-box</code> so padding doesn't break our layouts.</p>
+                <p><strong>Header:</strong> Using <code>display: flex</code> combined with <code>space-between</code> automatically creates the classic navbar layout.</p>
+                <p><strong>Gallery:</strong> Using <code>display: grid</code> with <code>1fr 1fr 1fr</code> effortlessly divides the screen into 3 equal columns for our project cards.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>📱 Step 3: Responsive Design (Media Queries)</h2>
+            <p>Our layout looks great on a laptop, but on a mobile phone, the 3-column grid will be crushed! We need to use <strong>Media Queries</strong> to change the layout rules when the screen gets small.</p>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="mac-dot dot-red"></div><div class="mac-dot dot-yellow"></div><div class="mac-dot dot-green"></div></div>
+                    <span style="color: var(--text-muted); font-family: var(--font-code); font-size: 0.85rem;">Media Queries</span>
+                    <button class="btn-copy" onclick="copyCode('code-media', this)">Copy Code</button>
+                </div>
+<pre id="code-media"><code><span class="sy-cmt">/* When screen is smaller than 768px (Tablets & Phones) */</span>
+<span class="sy-class">@media</span> (<span class="sy-prop">max-width</span>: <span class="sy-val">768px</span>) {
+  
+  <span class="sy-cmt">/* Make About section stack vertically */</span>
+  <span class="sy-class">.about-section</span> {
+    <span class="sy-prop">flex-direction</span>: <span class="sy-val">column</span>;
+    <span class="sy-prop">text-align</span>: <span class="sy-val">center</span>;
+  }
+
+  <span class="sy-cmt">/* Change Gallery to 1 column */</span>
+  <span class="sy-class">.grid-gallery</span> {
+    <span class="sy-prop">grid-template-columns</span>: <span class="sy-val">1fr</span>;
+  }
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🖥️ Interactive Demo: Responsive Preview</h2>
+            <p>Click the buttons below to simulate resizing the browser window. Watch how the Flexbox Header and the Grid Gallery automatically adapt based on the Media Queries!</p>
+
+            <div class="interactive-demo">
+                <div class="demo-controls">
+                    <button class="active" onclick="setDeviceView('100%', this)">Desktop View</button>
+                    <button onclick="setDeviceView('768px', this)">Tablet View</button>
+                    <button onclick="setDeviceView('400px', this)">Mobile View</button>
+                </div>
+
+                <div id="demo-site" class="demo-website">
+                    <div class="dw-header">
+                        <div style="font-weight: bold; font-family: monospace;">Logo</div>
+                        <div class="dw-nav">
+                            <div></div><div></div><div></div>
+                        </div>
+                    </div>
+                    
+                    <div class="dw-hero">
+                        <div class="dw-hero-title"></div>
+                        <div class="dw-hero-text"></div>
+                    </div>
+
+                    <div class="dw-grid">
+                        <div class="dw-card"></div>
+                        <div class="dw-card"></div>
+                        <div class="dw-card"></div>
+                    </div>
+
+                    <div class="dw-footer"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>✨ Step 4: Adding Polish (Hover Effects & Animations)</h2>
+            <p>Finally, we bring the site to life. Let's make the project cards lift up when the user hovers over them, making the site feel interactive.</p>
+
+            <div class="code-window">
+<pre><code><span class="sy-class">.card</span> {
+  <span class="sy-prop">transition</span>: <span class="sy-val">transform 0.3s ease, box-shadow 0.3s ease</span>;
+}
+
+<span class="sy-class">.card:hover</span> {
+  <span class="sy-prop">transform</span>: <span class="sy-val">translateY(-10px)</span>; <span class="sy-cmt">/* Lifts the card UP */</span>
+  <span class="sy-prop">box-shadow</span>: <span class="sy-val">0 10px 20px rgba(0, 240, 255, 0.3)</span>; <span class="sy-cmt">/* Adds cyan glow */</span>
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🏋️‍♂️ Practice Project Checklist</h2>
+            <p>Open your code editor. Start building your final project! Make sure you complete these steps:</p>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Step 1: The Structure</h4>
+                <p>Create your <code>index.html</code> and link your <code>style.css</code>. Build the semantic HTML structure: Header, Main (About section, Projects section), Footer.</p>
+                <button class="btn btn-hint" onclick="toggleHint('hint1')">💡 Show Hint</button>
+                <div id="hint1" class="hint-content">
+                    Refer back to <strong>Step 1: The Semantic HTML Structure</strong> above. You can copy that exact skeleton to start!
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Step 2: The Layout</h4>
+                <p>Apply Flexbox to your Header so the Logo and Links sit on opposite sides. Apply CSS Grid to your Projects section so the cards sit in a 3-column row.</p>
+                <button class="btn btn-hint" onclick="toggleHint('hint2')">💡 Show Hint</button>
+                <div id="hint2" class="hint-content">
+                    Header: <code>display: flex; justify-content: space-between;</code><br>
+                    Projects: <code>display: grid; grid-template-columns: 1fr 1fr 1fr;</code>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Step 3: Make it Responsive</h4>
+                <p>Add a media query for <code>max-width: 768px</code>. Inside it, change your Projects grid to 1 column.</p>
+                <button class="btn btn-hint" onclick="toggleHint('hint3')">💡 Show Hint</button>
+                <div id="hint3" class="hint-content">
+                    <code>@media (max-width: 768px) { .grid-gallery { grid-template-columns: 1fr; } }</code>
+                </div>
+            </div>
+        </section>
+
+        <section class="card challenge-box">
+            <h2 style="color: var(--accent-pink); border-bottom-color: rgba(236, 72, 153, 0.3);">🔥 Mini Challenge: The Entrance Animation</h2>
+            <p>Hover effects are cool, but let's make your website truly impressive.</p>
+            <p><strong>Your Goal:</strong> Use <code>@keyframes</code> to create a "Fade In" animation. When the user opens your website, the Header should start completely invisible (opacity 0) and slowly fade into view (opacity 1) over 2 seconds.</p>
+            
+            <button class="btn btn-hint" style="border-color: var(--accent-pink); color: var(--accent-pink);" onclick="toggleHint('challenge-hint')">👀 Show Solution Code</button>
+            <div id="challenge-hint" class="hint-content" style="border-left-color: var(--accent-pink);">
+<pre style="background: transparent; padding: 0;"><code><span class="sy-key">@keyframes</span> <span class="sy-prop">fadeIn</span> {
+  <span class="sy-prop">from</span> { <span class="sy-prop">opacity</span>: <span class="sy-num">0</span>; }
+  <span class="sy-prop">to</span> { <span class="sy-prop">opacity</span>: <span class="sy-num">1</span>; }
+}
+
+<span class="sy-class">header</span> {
+  <span class="sy-prop">animation</span>: <span class="sy-val">fadeIn 2s ease</span>;
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="card" style="border-left: 4px solid var(--accent-green); background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), transparent);">
+            <h2 style="color: var(--accent-green); border-bottom-color: rgba(16, 185, 129, 0.2);">🏆 Final Assignment: Launch It!</h2>
+            <p>Your task is to finish your personal website, customize it, and get it ready for the world to see!</p>
+            <ul>
+                <li>Add your own real text, hobbies, and images.</li>
+                <li>Customize the colors and typography to match your personality using Google Fonts.</li>
+                <li>Make sure it doesn't break when you shrink your browser window!</li>
+                <li><strong>Bonus:</strong> Ask your instructor how to upload your code to GitHub Pages so you can share the link with your friends!</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>🎓 Course Completion Summary</h2>
+            <p>Congratulations! You have completed the entire CSS Fundamentals course. You have evolved from writing plain text files to building fully structured, styled, responsive, and animated modern web applications.</p>
+            <p><strong>Key takeaways for your developer journey:</strong></p>
+            <ul>
+                <li>Always use <strong>Semantic HTML</strong> (header, main, section, footer) for a clean structure.</li>
+                <li>Use <strong>Flexbox</strong> for 1D alignments (like Navbars).</li>
+                <li>Use <strong>CSS Grid</strong> for complex 2D layouts (like Galleries and Page grids).</li>
+                <li>Always design <strong>Responsively</strong> using <code>@media</code> queries so mobile users have a great experience.</li>
+                <li>Use <strong>Transitions and Transforms</strong> to make your site feel interactive and alive.</li>
+            </ul>
+        </section>
+
+        <div class="session-nav">
+            <a href="session9.html" class="nav-btn">⬅ Previous Session</a>
+            <a href="#" class="nav-btn" style="background-color: var(--accent-green); color: white; border-color: var(--accent-green);" onclick="alert('Congratulations! You have completed the course! 🎉')">Finish Course 🏆</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div style="margin-bottom: 1rem;">
+            <img src="../logo.png" alt="TechTicket Logo" style="max-height: 40px;" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'30\'><text x=\'5\' y=\'22\' font-family=\'Arial\' font-size=\'20\' font-weight=\'bold\' fill=\'%2306b6d4\'><tspan fill=\'%23f8fafc\'&gt;Tech&lt;/tspan&gt;Ticket</text></svg>'">
+        </div>
+        <p>© TechTicket Academy — Educational material for TechTicket students only. Redistribution is not allowed.</p>
+    </footer>
+
+    <script>
+        // 1. Copy Code Functionality
+        function copyCode(elementId, btn) {
+            const codeEl = document.getElementById(elementId);
+            const textToCopy = codeEl.innerText;
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "Copied! ✓";
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        // 2. Expandable Explanations
+        function toggleExplanation(id) {
+            const content = document.getElementById(id);
+            const btn = content.previousElementSibling;
+            
+            if (content.style.display === "block") {
+                content.style.display = "none";
+                btn.classList.remove("active");
+            } else {
+                content.style.display = "block";
+                btn.classList.add("active");
+            }
+        }
+
+        // 3. Hint Toggles
+        function toggleHint(id) {
+            const hint = document.getElementById(id);
+            if (hint.style.display === "block") {
+                hint.style.display = "none";
+            } else {
+                hint.style.display = "block";
+            }
+        }
+
+        // 4. Interactive Responsive Demo
+        function setDeviceView(width, btnElement) {
+            // Update wrapper width to simulate viewport
+            const demoSite = document.getElementById('demo-site');
+            demoSite.style.width = width;
+
+            // Manage active button state
+            const buttons = btnElement.parentElement.querySelectorAll('button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            // Apply specific class for mobile simulation to trigger CSS
+            if(width === '400px') {
+                demoSite.classList.add('mobile-view');
+            } else {
+                demoSite.classList.remove('mobile-view');
+            }
+        }
+    </script>
+</body>
+</html>

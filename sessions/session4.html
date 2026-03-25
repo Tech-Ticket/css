@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTicket | Session 4 — The CSS Box Model</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === CSS VARIABLES & THEME === */
+        :root {
+            --bg-page: #0b1120;
+            --bg-card: #1e293b;
+            --bg-card-hover: #26334a;
+            --bg-code: #0f172a;
+            --bg-demo: #f8fafc;
+            
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-dark: #0f172a;
+            
+            --accent-cyan: #22d3ee;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --accent-orange: #f97316;
+            
+            --border-light: #334155;
+            
+            --font-main: 'Inter', sans-serif;
+            --font-code: 'Fira Code', monospace;
+            
+            --box-margin: rgba(249, 115, 22, 0.4); /* Orange */
+            --box-border: rgba(245, 158, 11, 0.8); /* Yellow */
+            --box-padding: rgba(16, 185, 129, 0.4); /* Green */
+            --box-content: rgba(59, 130, 246, 0.4); /* Blue */
+        }
+
+        /* === GLOBAL RESET === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        /* === TYPOGRAPHY === */
+        h1, h2, h3, h4 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: 2.5rem; text-align: center; }
+        h2 { 
+            font-size: 1.75rem; 
+            color: var(--accent-cyan); 
+            border-bottom: 2px solid var(--border-light); 
+            padding-bottom: 0.5rem; 
+            margin-top: 1.5rem; 
+        }
+        h3 { font-size: 1.3rem; color: var(--accent-blue); margin-top: 1.5rem; }
+        h4 { font-size: 1.1rem; color: var(--text-main); }
+
+        p { margin-bottom: 1.2rem; }
+        ul, ol { margin-bottom: 1.2rem; margin-left: 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+
+        strong { color: var(--accent-cyan); }
+        em { color: var(--accent-purple); font-style: normal; font-weight: 600; }
+
+        /* Inline Code */
+        code:not(pre code) {
+            background-color: rgba(34, 211, 238, 0.1);
+            color: var(--accent-cyan);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-size: 0.9em;
+            border: 1px solid rgba(34, 211, 238, 0.2);
+        }
+
+        /* === LAYOUT === */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0b1120 0%, #1e293b 100%);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 2rem;
+        }
+
+        .logo-container { margin-bottom: 1.5rem; }
+        .logo-container img { max-height: 60px; }
+        
+        .course-title {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Learning Cards */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-blue));
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #475569;
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        /* === VISUAL DIAGRAMS === */
+        .diagram-container {
+            background-color: var(--bg-page);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px dashed var(--border-light);
+            overflow-x: auto;
+        }
+
+        .diagram-container svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* === CODE BLOCKS === */
+        .code-window {
+            background-color: var(--bg-code);
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .code-header {
+            background-color: #0b1120;
+            padding: 0.6rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .mac-dots { display: flex; gap: 6px; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #f59e0b; }
+        .dot-green { background-color: #10b981; }
+
+        .btn-copy {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font-main);
+            font-weight: 600;
+        }
+
+        .btn-copy:hover {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            background-color: rgba(34, 211, 238, 0.1);
+        }
+
+        .btn-copy.copied {
+            background-color: var(--accent-green);
+            color: #fff;
+            border-color: var(--accent-green);
+        }
+
+        pre {
+            padding: 1.5rem;
+            margin: 0;
+            overflow-x: auto;
+        }
+
+        pre code {
+            font-family: var(--font-code);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        /* Syntax Highlighting */
+        .sy-tag { color: #ec4899; } /* Pink */
+        .sy-attr { color: #f59e0b; } /* Yellow */
+        .sy-val { color: #10b981; } /* Green */
+        .sy-sel { color: #8b5cf6; } /* Purple */
+        .sy-prop { color: #3b82f6; } /* Blue */
+        .sy-cmt { color: #64748b; font-style: italic; } /* Gray */
+
+        /* === INTERACTIVE FEATURES === */
+        /* Expandable Explanations */
+        .expand-btn {
+            background: transparent;
+            color: var(--accent-cyan);
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 0;
+            font-family: var(--font-main);
+            width: 100%;
+            text-align: left;
+            margin-top: 0.5rem;
+        }
+
+        .expand-btn::before {
+            content: '▶';
+            font-size: 0.8em;
+            transition: transform 0.2s;
+        }
+
+        .expand-btn.active::before {
+            transform: rotate(90deg);
+        }
+
+        .expand-content {
+            display: none;
+            padding: 1rem;
+            background-color: rgba(11, 17, 32, 0.5);
+            border-left: 2px solid var(--accent-cyan);
+            border-radius: 0 0 8px 0;
+            margin-top: 0.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Interactive Demo */
+        .demo-panel {
+            background-color: var(--bg-page);
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            padding: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .demo-stage {
+            background-color: #fff;
+            background-image: 
+                linear-gradient(#e5e7eb 1px, transparent 1px),
+                linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 250px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .demo-box {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            /* Default values */
+            width: 150px;
+            height: 100px;
+            padding: 0px;
+            border: 0px solid #f59e0b;
+            margin: 0px;
+            box-sizing: content-box;
+        }
+
+        .demo-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+            accent-color: var(--accent-cyan);
+        }
+
+        /* Exercises & Challenges */
+        .exercise-box {
+            background-color: rgba(59, 130, 246, 0.05);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .challenge-box {
+            background-color: rgba(245, 158, 11, 0.05);
+            border-left: 4px solid var(--accent-yellow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .btn-hint {
+            background-color: #1e293b;
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-hint:hover {
+            background-color: #334155;
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .hint-content {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #0b1120;
+            border-radius: 6px;
+            border: 1px dashed var(--accent-cyan);
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Session Navigation */
+        .session-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .nav-btn {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid var(--border-light);
+            transition: all 0.2s;
+            text-align: center;
+            flex: 1;
+            margin: 0 0.5rem;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            background-color: #0b1120;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            h1 { font-size: 2rem; }
+            .demo-controls { grid-template-columns: 1fr; }
+            .session-nav { flex-direction: column; gap: 1rem; }
+            .nav-btn { margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="../logo.png" alt="TechTicket Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'250\' height=\'60\'><text x=\'10\' y=\'45\' font-family=\'Arial\' font-size=\'35\' font-weight=\'bold\' fill=\'%2306b6d4\'><tspan fill=\'%23ffffff\'&gt;Tech&lt;/tspan&gt;Ticket</text></svg>'">
+        </div>
+        <div class="course-title">CSS Fundamentals and Modern Layouts</div>
+        <h1>Session 4 — The CSS Box Model</h1>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>🎯 Session Overview</h2>
+            <p>Welcome to Session 4! You know how to add colors and beautiful fonts to your text. But how do you control where things go on the screen? Why is your text touching the edge of the screen? How do you push things apart?</p>
+            <p>In this session, you will learn the absolute most important concept in all of web design: <strong>The CSS Box Model</strong>.</p>
+            <ul>
+                <li>Understand how every HTML element is treated as a rectangular "box".</li>
+                <li>Learn to use <strong>Padding</strong> to create space <em>inside</em> an element.</li>
+                <li>Learn to use <strong>Margin</strong> to create space <em>outside</em> an element.</li>
+                <li>Learn how to style <strong>Borders</strong>.</li>
+                <li>Understand the difference between <strong>Block</strong> and <strong>Inline</strong> elements.</li>
+            </ul>
+        </section>
+
+        <section class="card" style="border-left: 4px solid var(--accent-yellow);">
+            <h3 style="margin-top:0; color: var(--accent-yellow);">⏪ Quick Recap: Session 3</h3>
+            <p>Before we dive into layouts, let's remember our styling tools:</p>
+            <ul>
+                <li>We used <code>color</code> for text and <code>background-color</code> for backgrounds.</li>
+                <li>We learned color formats: Names, HEX (<code>#ff0000</code>), and RGBA for transparency.</li>
+                <li>We changed fonts using <code>font-family</code> and imported custom Google Fonts.</li>
+                <li>We made text readable using <code>font-size</code>, <code>font-weight</code>, and <code>line-height</code>.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>📦 The CSS Box Model</h2>
+            <p>Here is the biggest secret in web development: <strong>Every single HTML element on a webpage is a rectangular box.</strong> Even if a button has perfectly round corners, the browser still treats it like a box.</p>
+            <p>The "Box Model" is made up of 4 layers, wrapped around each other like an onion. From the inside out, they are:</p>
+            <ol>
+                <li><strong>Content:</strong> The actual text or image (blue).</li>
+                <li><strong>Padding:</strong> Transparent space <em>inside</em> the box, between the content and the border (green).</li>
+                <li><strong>Border:</strong> The wall of the box. It can be visible or invisible (yellow).</li>
+                <li><strong>Margin:</strong> Transparent space <em>outside</em> the box, pushing other elements away (orange).</li>
+            </ol>
+
+            <div class="diagram-container">
+                <svg viewBox="0 0 500 300" width="100%">
+                    <rect x="10" y="10" width="480" height="280" fill="rgba(249, 115, 22, 0.2)" stroke="#f97316" stroke-width="2" stroke-dasharray="5,5"/>
+                    <text x="250" y="30" fill="#f97316" font-family="monospace" font-weight="bold" font-size="14" text-anchor="middle">Margin (Outside Space)</text>
+
+                    <rect x="50" y="50" width="400" height="200" fill="rgba(245, 158, 11, 0.3)" stroke="#f59e0b" stroke-width="4"/>
+                    <text x="250" y="70" fill="#f59e0b" font-family="monospace" font-weight="bold" font-size="14" text-anchor="middle">Border (The Wall)</text>
+
+                    <rect x="90" y="90" width="320" height="120" fill="rgba(16, 185, 129, 0.3)" stroke="#10b981" stroke-width="2" stroke-dasharray="5,5"/>
+                    <text x="250" y="110" fill="#10b981" font-family="monospace" font-weight="bold" font-size="14" text-anchor="middle">Padding (Inside Space)</text>
+
+                    <rect x="140" y="130" width="220" height="40" fill="#3b82f6"/>
+                    <text x="250" y="155" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="16" text-anchor="middle">Content (Text/Image)</text>
+                </svg>
+            </div>
+            <p>Let's look at how to control each of these layers!</p>
+        </section>
+
+        <section class="card">
+            <h2>📏 Width, Height, and Padding</h2>
+            
+            <h3>Width and Height</h3>
+            <p>By default, a <code>&lt;div&gt;</code> will stretch to fill the whole width of the screen, and its height will only be as tall as the text inside it. We can change this using <code>width</code> and <code>height</code>.</p>
+            
+            <div class="code-window">
+<pre><code><span class="sy-sel">.my-box</span> {
+    <span class="sy-prop">width</span>: <span class="sy-val">300px</span>;
+    <span class="sy-prop">height</span>: <span class="sy-val">200px</span>;
+    <span class="sy-prop">background-color</span>: <span class="sy-val">blue</span>;
+}</code></pre>
+            </div>
+
+            <h3>Padding (The Bubble Wrap)</h3>
+            <p>If you put text inside a box, it will touch the very edges of the box. This looks terrible! <strong>Padding</strong> adds "bubble wrap" around the content, pushing the border away from the text.</p>
+            <p>You can set padding on all sides at once, or target specific sides.</p>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+                    <button class="btn-copy" onclick="copyCode('code-pad', this)">Copy Code</button>
+                </div>
+<pre id="code-pad"><code><span class="sy-sel">.my-box</span> {
+    <span class="sy-cmt">/* Adds 20 pixels of space inside the box on ALL 4 sides */</span>
+    <span class="sy-prop">padding</span>: <span class="sy-val">20px</span>;
+    
+    <span class="sy-cmt">/* Or target specific sides: */</span>
+    <span class="sy-prop">padding-top</span>: <span class="sy-val">10px</span>;
+    <span class="sy-prop">padding-left</span>: <span class="sy-val">30px</span>;
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🚧 Borders and Margins</h2>
+
+            <h3>Borders (The Wall)</h3>
+            <p>The border draws a line around your padding and content. To make a border visible, you must give it 3 values: <strong>width</strong>, <strong>style</strong>, and <strong>color</strong>.</p>
+            <div class="code-window">
+<pre><code><span class="sy-sel">.my-box</span> {
+    <span class="sy-cmt">/* width | style | color */</span>
+    <span class="sy-prop">border</span>: <span class="sy-val">2px solid white</span>;
+    <span class="sy-prop">border-radius</span>: <span class="sy-val">8px</span>; <span class="sy-cmt">/* Makes the corners round! */</span>
+}</code></pre>
+            </div>
+            <p><em>Styles you can use:</em> <code>solid</code>, <code>dashed</code>, <code>dotted</code>.</p>
+
+            <h3>Margin (Personal Space)</h3>
+            <p>What if you have two boxes, and they are touching each other? You need to push them apart! <strong>Margin</strong> creates invisible space <em>outside</em> the border.</p>
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+                    <button class="btn-copy" onclick="copyCode('code-margin', this)">Copy Code</button>
+                </div>
+<pre id="code-margin"><code><span class="sy-sel">.my-box</span> {
+    <span class="sy-cmt">/* Pushes other elements 30px away on ALL sides */</span>
+    <span class="sy-prop">margin</span>: <span class="sy-val">30px</span>;
+    
+    <span class="sy-cmt">/* Or target specific sides: */</span>
+    <span class="sy-prop">margin-bottom</span>: <span class="sy-val">50px</span>;
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🎮 Interactive Demo: The Box Builder</h2>
+            <p>Play with the sliders below to see how Padding, Border, and Margin affect the blue box inside the layout.</p>
+
+            <div class="demo-panel">
+                <div class="demo-stage">
+                    <div id="demo-box" class="demo-box">
+                        Content
+                    </div>
+                </div>
+                
+                <div class="demo-controls">
+                    <div class="control-group">
+                        <label for="pad-slider">Padding (Inside) <span id="pad-val">0px</span></label>
+                        <input type="range" id="pad-slider" min="0" max="60" value="0" oninput="updateBoxModel()">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="brd-slider">Border Width <span id="brd-val">0px</span></label>
+                        <input type="range" id="brd-slider" min="0" max="20" value="0" oninput="updateBoxModel()">
+                    </div>
+
+                    <div class="control-group">
+                        <label for="mar-slider">Margin (Outside) <span id="mar-val">0px</span></label>
+                        <input type="range" id="mar-slider" min="0" max="60" value="0" oninput="updateBoxModel()">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>⚠️ The Box-Sizing Secret</h2>
+            <p>Did you notice something weird in the interactive demo? When you added Padding or Border, the entire blue box got <strong>bigger</strong>!</p>
+            <p>By default, if you tell a box to be <code>width: 200px</code>, and then add <code>padding: 20px</code>, the browser adds them together. Your box is now 240px wide! This breaks website layouts all the time.</p>
+            <p>To fix this, modern developers ALWAYS add this magic rule at the top of their CSS file:</p>
+            
+            <div class="code-window">
+<pre><code><span class="sy-cmt">/* The * selector targets EVERY element on the page */</span>
+<span class="sy-sel">*</span> {
+    <span class="sy-prop">box-sizing</span>: <span class="sy-val">border-box</span>;
+}</code></pre>
+            </div>
+            <p><code>border-box</code> forces the browser to squeeze the padding and border <em>inward</em>, so your box never grows larger than the width you set!</p>
+        </section>
+
+        <section class="card">
+            <h2>🧱 The Display Property</h2>
+            <p>Why do headings (<code>&lt;h1&gt;</code>) force the next element onto a new line, but links (<code>&lt;a&gt;</code>) sit side-by-side in the same sentence? It's all because of the <strong>Display</strong> property.</p>
+
+            <ul>
+                <li><strong>Block</strong> (e.g., <code>div</code>, <code>h1</code>, <code>p</code>): Takes up the full width available. Forces a line break before and after it.</li>
+                <li><strong>Inline</strong> (e.g., <code>span</code>, <code>a</code>, <code>strong</code>): Only takes up as much width as necessary. Sits side-by-side. You <em>cannot</em> set width/height on inline elements!</li>
+                <li><strong>Inline-Block:</strong> The best of both worlds. Sits side-by-side like inline, but allows you to set width, height, margin, and padding!</li>
+                <li><strong>None:</strong> Makes the element completely disappear.</li>
+            </ul>
+
+            <div class="diagram-container" style="flex-direction: column; gap: 1rem;">
+                <svg viewBox="0 0 500 150" width="100%">
+                    <rect x="10" y="10" width="480" height="40" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+                    <text x="250" y="35" fill="#3b82f6" font-family="monospace" text-anchor="middle">display: block (takes full width)</text>
+                    
+                    <rect x="10" y="70" width="150" height="40" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                    <text x="85" y="95" fill="#10b981" font-family="monospace" text-anchor="middle">inline-block</text>
+
+                    <rect x="170" y="70" width="150" height="40" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                    <text x="245" y="95" fill="#10b981" font-family="monospace" text-anchor="middle">inline-block</text>
+                </svg>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🏋️‍♂️ Practice Exercises</h2>
+            <p>Open your code editor. Create an HTML file with a <code>&lt;div class="box"&gt;Hello&lt;/div&gt;</code> and link a CSS file.</p>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 1: Basic Dimensions</h4>
+                <p>Target the <code>.box</code> class. Give it a background color of blue, a width of 300px, and a height of 150px.</p>
+                <button class="btn-hint" onclick="toggleElement('hint1')">💡 Show Hint</button>
+                <div id="hint1" class="hint-content">
+                    <code>.box { background-color: blue; width: 300px; height: 150px; }</code>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 2: Inside and Out</h4>
+                <p>The text is touching the edge! Add 20px of <strong>padding</strong> to the box. Then, add a white solid border that is 3px thick.</p>
+                <button class="btn-hint" onclick="toggleElement('hint2')">💡 Show Hint</button>
+                <div id="hint2" class="hint-content">
+                    <code>padding: 20px;<br>border: 3px solid white;</code>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 3: Personal Space</h4>
+                <p>Create a second <code>&lt;div class="box"&gt;</code> in your HTML so you have two boxes. They are probably touching. Add <strong>margin-bottom</strong> of 40px to your CSS to push them apart.</p>
+                <button class="btn-hint" onclick="toggleElement('hint3')">💡 Show Hint</button>
+                <div id="hint3" class="hint-content">
+                    <code>margin-bottom: 40px;</code>
+                </div>
+            </div>
+        </section>
+
+        <section class="card challenge-box">
+            <h4>🔥 Mini Challenge: The Modern Button</h4>
+            <p>Create an <code>&lt;a&gt;</code> link in your HTML that says "Click Me". We are going to make it look like a beautiful modern button.</p>
+            <p>In your CSS, target the <code>a</code> tag and apply these rules:</p>
+            <ol>
+                <li>Change <code>display</code> to <code>inline-block</code> (so we can add padding).</li>
+                <li>Add <code>padding</code> (10px on top/bottom, 20px on left/right).</li>
+                <li>Remove the underline using <code>text-decoration: none;</code></li>
+                <li>Add a background color, text color, and rounded corners (<code>border-radius</code>).</li>
+            </ol>
+            
+            <button class="expand-btn" onclick="toggleElement('challenge-answer')">👀 Show Solution</button>
+            <div id="challenge-answer" class="expand-content">
+<pre style="background: transparent; padding: 0;"><code><span class="sy-sel">a</span> {
+  <span class="sy-prop">display</span>: <span class="sy-val">inline-block</span>;
+  <span class="sy-prop">padding</span>: <span class="sy-val">10px 20px</span>;
+  <span class="sy-prop">text-decoration</span>: <span class="sy-val">none</span>;
+  <span class="sy-prop">background-color</span>: <span class="sy-val">#06b6d4</span>;
+  <span class="sy-prop">color</span>: <span class="sy-val">white</span>;
+  <span class="sy-prop">border-radius</span>: <span class="sy-val">8px</span>;
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="card" style="border-left: 4px solid var(--accent-green); background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), transparent);">
+            <h2 style="color: var(--accent-green); border-bottom-color: var(--border-light);">🏠 Homework Project: Profile Card</h2>
+            <p>Your task is to build a Profile Card component.</p>
+            <ol>
+                <li>Create a <code>&lt;div class="profile-card"&gt;</code>.</li>
+                <li>Inside it, put an <code>&lt;img&gt;</code> (a profile picture), an <code>&lt;h2&gt;</code> (your name), and a <code>&lt;p&gt;</code> (your bio).</li>
+                <li>In CSS, style the <code>.profile-card</code>: Give it a dark background, a border, <strong>30px of padding</strong>, a specific width (like 300px), and rounded corners.</li>
+                <li>Make sure to include the <code>* { box-sizing: border-box; }</code> rule at the top of your CSS!</li>
+            </ol>
+        </section>
+
+        <section class="card">
+            <h2>📝 Session Summary</h2>
+            <ul>
+                <li>The <strong>CSS Box Model</strong> dictates how every element takes up space: Content -> Padding -> Border -> Margin.</li>
+                <li><strong>Padding</strong> creates breathing room <em>inside</em> the box.</li>
+                <li><strong>Margin</strong> creates personal space <em>outside</em> the box to push other elements away.</li>
+                <li><strong>Borders</strong> require three values: width, style (solid/dashed), and color.</li>
+                <li><strong><code>box-sizing: border-box;</code></strong> is a mandatory rule that stops padding and borders from making your elements wider than you want them to be.</li>
+                <li><strong>Display:</strong> <code>block</code> elements stack. <code>inline</code> elements flow like text. <code>inline-block</code> flows like text but allows you to set width, height, and padding.</li>
+            </ul>
+        </section>
+
+        <div class="session-nav">
+            <a href="session3.html" class="nav-btn">⬅ Previous Session</a>
+            <a href="session5.html" class="nav-btn">Next Session ➡</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div style="margin-bottom: 1rem;">
+            <img src="../logo.png" alt="TechTicket Logo" style="max-height: 40px;" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'30\'><text x=\'5\' y=\'22\' font-family=\'Arial\' font-size=\'20\' font-weight=\'bold\' fill=\'%2306b6d4\'><tspan fill=\'%23f8fafc\'&gt;Tech&lt;/tspan&gt;Ticket</text></svg>'">
+        </div>
+        <p>© TechTicket Academy — Educational material for TechTicket students only. Redistribution is not allowed.</p>
+    </footer>
+
+    <script>
+        // 1. Copy Code Functionality
+        function copyCode(elementId, btn) {
+            const codeEl = document.getElementById(elementId);
+            const text = codeEl.innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "Copied! ✓";
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        // 2. Toggle Elements (Hints & Expandables)
+        function toggleElement(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+            
+            // If it's a collapsible button, toggle the arrow rotation
+            const btn = el.previousElementSibling;
+            if(btn && btn.classList.contains('expand-btn')) {
+                btn.classList.toggle('active');
+            }
+        }
+
+        // 3. Interactive Box Model Demo
+        function updateBoxModel() {
+            const box = document.getElementById('demo-box');
+            
+            const padVal = document.getElementById('pad-slider').value;
+            const brdVal = document.getElementById('brd-slider').value;
+            const marVal = document.getElementById('mar-slider').value;
+            
+            // Update labels
+            document.getElementById('pad-val').innerText = padVal + 'px';
+            document.getElementById('brd-val').innerText = brdVal + 'px';
+            document.getElementById('mar-val').innerText = marVal + 'px';
+            
+            // Apply styles to box
+            box.style.padding = padVal + 'px';
+            box.style.borderWidth = brdVal + 'px';
+            box.style.margin = marVal + 'px';
+            
+            // Adjust visual colors based on padding/margin to simulate dev tools
+            // Since we applied a solid border, we just need to ensure the box shows the changes.
+            // In a real dev-tools simulation, padding/margin have different colors. 
+            // Here, we use box-shadow to simulate the margin space visually in orange.
+            box.style.boxShadow = `0 0 0 ${marVal}px rgba(249, 115, 22, 0.3)`;
+        }
+    </script>
+</body>
+</html>

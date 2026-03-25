@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTicket | Session 5 - Flexbox Layout System in CSS</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === CSS VARIABLES & THEME === */
+        :root {
+            --bg-base: #060b14;
+            --bg-card: #0f172a;
+            --bg-code: #020617;
+            
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            
+            --accent-cyan: #06b6d4;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            
+            --border-color: #334155;
+            --border-light: #475569;
+            
+            --font-sans: 'Inter', sans-serif;
+            --font-code: 'Fira Code', monospace;
+            
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        /* === GLOBAL STYLES === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* === TYPOGRAPHY === */
+        h1, h2, h3, h4 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: 2.2rem; font-weight: 700; text-align: center; }
+        h2 { font-size: 1.7rem; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; margin-top: 1.5rem; }
+        h3 { font-size: 1.3rem; color: var(--accent-blue); margin-top: 1.5rem; }
+        
+        p { margin-bottom: 1.2rem; }
+        ul, ol { margin-left: 1.5rem; margin-bottom: 1.2rem; }
+        li { margin-bottom: 0.5rem; }
+        
+        strong { color: var(--accent-cyan); font-weight: 600; }
+        em { color: var(--accent-yellow); font-style: normal; font-weight: 600; }
+
+        code:not(pre code) {
+            background-color: var(--bg-code);
+            color: var(--accent-cyan);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-size: 0.9em;
+            border: 1px solid var(--border-color);
+        }
+
+        /* === LAYOUT === */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to bottom, #0f172a, var(--bg-base));
+            padding: 3rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .logo-container { margin-bottom: 1.5rem; }
+        .logo-container img { max-height: 60px; width: auto; }
+
+        .course-title {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cards (Sections) */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-blue));
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-light);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        /* === CODE BLOCKS === */
+        .code-window {
+            background-color: var(--bg-code);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin: 1.5rem 0;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .code-header {
+            background-color: #0f172a;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mac-dots { display: flex; gap: 6px; }
+        .mac-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #f59e0b; }
+        .dot-green { background-color: #10b981; }
+
+        .btn-copy {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-copy:hover {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            background-color: rgba(6, 182, 212, 0.1);
+        }
+
+        .btn-copy.copied {
+            background-color: var(--accent-green);
+            border-color: var(--accent-green);
+            color: #fff;
+        }
+
+        pre {
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        pre code {
+            font-family: var(--font-code);
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+
+        /* Syntax Highlighting Classes */
+        .sy-tag { color: #ec4899; } /* Pink */
+        .sy-attr { color: #f59e0b; } /* Yellow */
+        .sy-val { color: #10b981; } /* Green */
+        .sy-sel { color: #3b82f6; } /* Blue */
+        .sy-prop { color: #06b6d4; } /* Cyan */
+        .sy-num { color: #8b5cf6; } /* Purple */
+        .sy-cmt { color: #64748b; font-style: italic; } /* Gray */
+
+        /* === DIAGRAMS & VISUALS === */
+        .diagram-box {
+            background-color: var(--bg-code);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 1rem;
+            overflow-x: auto;
+        }
+
+        /* === INTERACTIVE DEMO === */
+        .interactive-demo {
+            background-color: var(--bg-code);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .demo-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .demo-controls select {
+            background-color: #1e293b;
+            color: #fff;
+            border: 1px solid var(--accent-blue);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .demo-container {
+            background-color: #1e293b;
+            border: 2px dashed #475569;
+            border-radius: 8px;
+            min-height: 200px;
+            padding: 10px;
+            transition: all 0.3s ease;
+            /* Default Flex settings for demo */
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: stretch;
+            gap: 0px;
+        }
+
+        .demo-item {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: white;
+            padding: 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-family: var(--font-code);
+            text-align: center;
+            min-width: 80px;
+            border: 2px solid #020617;
+            transition: all 0.3s ease;
+        }
+
+        /* === INTERACTIVE FEATURES === */
+        .btn {
+            background-color: var(--bg-code);
+            color: var(--color-text);
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: var(--font-sans);
+        }
+
+        .btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            background-color: rgba(6, 182, 212, 0.05);
+        }
+
+        /* Expandable Explanations */
+        .collapsible-btn {
+            background: transparent;
+            color: var(--accent-blue);
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 0;
+            font-family: var(--font-sans);
+            width: 100%;
+            text-align: left;
+        }
+
+        .collapsible-btn::before {
+            content: '▶';
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        .collapsible-btn.active::before {
+            transform: rotate(90deg);
+        }
+
+        .collapsible-content {
+            display: none;
+            padding: 1rem 1rem 0.5rem 1rem;
+            margin-top: 0.5rem;
+            background-color: rgba(15, 23, 42, 0.5);
+            border-left: 2px solid var(--accent-blue);
+            border-radius: 0 0 8px 0;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Hints */
+        .hint-content {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: rgba(6, 182, 212, 0.05);
+            border-left: 4px solid var(--accent-cyan);
+            border-radius: 0 4px 4px 0;
+            animation: fadeIn 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Exercises & Challenges */
+        .exercise-box {
+            background-color: rgba(59, 130, 246, 0.05);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .challenge-box {
+            background-color: rgba(245, 158, 11, 0.05);
+            border-left: 4px solid var(--accent-yellow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .btn-hint {
+            background-color: #1e293b;
+            color: var(--color-text);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-hint:hover {
+            background-color: #334155;
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* === NAVIGATION & FOOTER === */
+        .session-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-btn {
+            background-color: var(--bg-card);
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: bold;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            text-align: center;
+            flex: 1;
+            margin: 0 0.5rem;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            background-color: #020617;
+            border-top: 1px solid var(--border-color);
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.4rem; }
+            .session-nav { flex-direction: column; gap: 1rem; }
+            .nav-btn { margin: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="../logo.png" alt="TechTicket Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'250\' height=\'60\'><text x=\'10\' y=\'45\' font-family=\'Arial\' font-size=\'35\' font-weight=\'bold\' fill=\'%2306b6d4\'><tspan fill=\'%23f8fafc\'&gt;Tech&lt;/tspan&gt;Ticket</text></svg>'">
+        </div>
+        <div class="course-title">CSS Fundamentals and Modern Layouts</div>
+        <h1>Session 5 — Flexbox Layout System</h1>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>🎯 Session Overview</h2>
+            <p>Welcome to Session 5! Before modern CSS, placing two boxes side-by-side on a webpage was a nightmare. Developers had to use hacks and tricks just to center text.</p>
+            <p>Then came <strong>Flexbox</strong>. It changed everything.</p>
+            <p>In this session, you will learn the absolute best way to arrange elements on a web page. You will learn how to:</p>
+            <ul>
+                <li>Understand what <strong>Flexbox</strong> is and how it solves layout problems.</li>
+                <li>Create a <strong>Flex Container</strong> to control the elements inside it.</li>
+                <li>Align elements perfectly in rows or columns.</li>
+                <li>Control the spacing and gaps between items automatically.</li>
+                <li>Build real-world layouts like Navigation Bars effortlessly.</li>
+            </ul>
+        </section>
+
+        <section class="card" style="border-left: 4px solid var(--accent-yellow);">
+            <h3 style="margin-top: 0; color: var(--accent-yellow);">⏪ Quick Recap: Session 4</h3>
+            <p>In our last session, we looked at how individual boxes behave:</p>
+            <ul>
+                <li><strong>The Box Model:</strong> Every element has Content, Padding (inside space), Border, and Margin (outside space).</li>
+                <li><strong>Block vs Inline:</strong> Block elements take up the full width and stack vertically. Inline elements sit side-by-side but ignore width/height.</li>
+            </ul>
+            <p>But what if we have 3 Block elements (like div boxes) and we want them to sit beautifully side-by-side in a neat row? That's what Flexbox is for!</p>
+        </section>
+
+        <section class="card">
+            <h2>📦 What is Flexbox?</h2>
+            <p><strong>Flexbox</strong> (Flexible Box Layout) is a CSS layout system designed specifically to lay out items in a single direction—either in a <strong>row</strong> (horizontally) or a <strong>column</strong> (vertically).</p>
+            <p>It is brilliant because it automatically figures out how to distribute space, shrink items so they don't break the page, and stretch items to fill empty gaps.</p>
+
+            <h3>The Two Rules of Flexbox</h3>
+            <p>To use Flexbox, you must understand the relationship between two things:</p>
+            <ol>
+                <li><strong>The Flex Container (The Parent):</strong> This is the big box. You apply <code>display: flex;</code> to this box. It acts like the boss.</li>
+                <li><strong>The Flex Items (The Children):</strong> These are the elements directly inside the container. The moment the parent becomes a flex container, the children automatically become flex items and follow the boss's rules!</li>
+            </ol>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="mac-dot dot-red"></div><div class="mac-dot dot-yellow"></div><div class="mac-dot dot-green"></div></div>
+                    <span style="color: var(--text-muted); font-family: var(--font-code); font-size: 0.85rem;">HTML & CSS</span>
+                    <button class="btn-copy" onclick="copyCode('code-flex-basic', this)">Copy Code</button>
+                </div>
+<pre id="code-flex-basic"><code><span class="sy-cmt">&lt;!-- HTML Structure --&gt;</span>
+<span class="sy-tag">&lt;div</span> <span class="sy-attr">class</span>=<span class="sy-val">"container"</span><span class="sy-tag">&gt;</span> <span class="sy-cmt">&lt;!-- The Parent / Boss --&gt;</span>
+  <span class="sy-tag">&lt;div</span> <span class="sy-attr">class</span>=<span class="sy-val">"item"</span><span class="sy-tag">&gt;</span>Box 1<span class="sy-tag">&lt;/div&gt;</span> <span class="sy-cmt">&lt;!-- Child --&gt;</span>
+  <span class="sy-tag">&lt;div</span> <span class="sy-attr">class</span>=<span class="sy-val">"item"</span><span class="sy-tag">&gt;</span>Box 2<span class="sy-tag">&lt;/div&gt;</span> <span class="sy-cmt">&lt;!-- Child --&gt;</span>
+<span class="sy-tag">&lt;/div&gt;</span>
+
+<span class="sy-cmt">/* CSS Styling */</span>
+<span class="sy-sel">.container</span> {
+  <span class="sy-prop">display</span>: <span class="sy-val">flex</span>; <span class="sy-cmt">/* Magic happens here! */</span>
+}</code></pre>
+            </div>
+            <p>By default, the moment you say <code>display: flex;</code>, all the children will jump up and sit side-by-side in a row!</p>
+        </section>
+
+        <section class="card">
+            <h2>⚔️ The Secret Architecture: The Two Axes</h2>
+            <p>To control where your items go, you need to understand that Flexbox operates on a grid of two invisible lines (axes).</p>
+
+            <div class="diagram-box">
+                <svg width="500" height="250" viewBox="0 0 500 250" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="50" y="50" width="400" height="150" fill="none" stroke="#334155" stroke-width="3" stroke-dasharray="5,5"/>
+                    <text x="60" y="40" fill="#94a3b8" font-family="monospace">.container (flex-direction: row)</text>
+                    
+                    <rect x="70" y="100" width="80" height="60" fill="#3b82f6" rx="4"/>
+                    <text x="110" y="135" fill="#fff" font-family="sans-serif" font-weight="bold" text-anchor="middle">Item 1</text>
+                    
+                    <rect x="170" y="100" width="80" height="60" fill="#3b82f6" rx="4"/>
+                    <text x="210" y="135" fill="#fff" font-family="sans-serif" font-weight="bold" text-anchor="middle">Item 2</text>
+
+                    <path d="M 30 130 L 470 130" stroke="#06b6d4" stroke-width="4" marker-end="url(#arrow-cyan)"/>
+                    <text x="350" y="120" fill="#06b6d4" font-family="sans-serif" font-weight="bold" text-anchor="middle">Main Axis</text>
+
+                    <path d="M 250 30 L 250 220" stroke="#ec4899" stroke-width="4" marker-end="url(#arrow-pink)"/>
+                    <text x="310" y="210" fill="#ec4899" font-family="sans-serif" font-weight="bold" text-anchor="middle">Cross Axis</text>
+
+                    <defs>
+                        <marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                            <path d="M0,0 L0,6 L9,3 z" fill="#06b6d4" />
+                        </marker>
+                        <marker id="arrow-pink" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                            <path d="M0,0 L0,6 L9,3 z" fill="#ec4899" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+
+            <ul>
+                <li><strong>Main Axis:</strong> The primary direction flex items are laid out in. (By default, left to right).</li>
+                <li><strong>Cross Axis:</strong> The direction perpendicular to the main axis. (By default, top to bottom).</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>🕹️ Controlling the Layout (Flex Properties)</h2>
+            <p>We use specific properties on the <strong>Container</strong> to command the children how to align along these axes.</p>
+
+            <h3>1. <code>flex-direction</code> (Changes the Main Axis)</h3>
+            <p>Do you want your items in a row, or stacked in a column? This property defines the direction of the Main Axis.</p>
+            <ul>
+                <li><code>row</code> (default): Left to right.</li>
+                <li><code>column</code>: Top to bottom (stacks them).</li>
+                <li><code>row-reverse</code> / <code>column-reverse</code>: Same thing, but backwards!</li>
+            </ul>
+
+            <h3>2. <code>justify-content</code> (Moving along the Main Axis)</h3>
+            <p>This tells the items how to distribute themselves along the Main Axis (horizontally, if in a row).</p>
+            <ul>
+                <li><code>flex-start</code>: Pack items at the start (left).</li>
+                <li><code>center</code>: Pack items exactly in the middle.</li>
+                <li><code>flex-end</code>: Pack items at the end (right).</li>
+                <li><code>space-between</code>: Push the first item to the far left, the last to the far right, and space the rest evenly. (Perfect for Navbars!)</li>
+                <li><code>space-around</code>: Give every item equal space around itself.</li>
+            </ul>
+
+            <h3>3. <code>align-items</code> (Moving along the Cross Axis)</h3>
+            <p>This tells the items how to align on the Cross Axis (vertically, if in a row).</p>
+            <ul>
+                <li><code>flex-start</code>: Align to the top.</li>
+                <li><code>center</code>: Align exactly in the vertical middle. (This used to be the hardest thing to do in CSS!)</li>
+                <li><code>stretch</code> (default): Stretch to fill the height of the container.</li>
+            </ul>
+            
+            <h3>4. <code>gap</code> (Breathing Room)</h3>
+            <p>Instead of doing complicated math with margins, just use <code>gap</code>! It automatically adds space exactly <em>between</em> flex items.</p>
+            <div class="code-window">
+<pre><code><span class="sy-sel">.container</span> {
+  <span class="sy-prop">display</span>: <span class="sy-val">flex</span>;
+  <span class="sy-prop">gap</span>: <span class="sy-val">20px</span>; <span class="sy-cmt">/* Adds 20px of space between all items */</span>
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>✨ Interactive Flexbox Playground</h2>
+            <p>Try changing the settings below to see how the container commands the items! Notice how <code>justify-content</code> and <code>align-items</code> react when you change the <code>flex-direction</code>.</p>
+
+            <div class="interactive-demo">
+                
+                <div class="demo-controls">
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <label style="color: var(--accent-cyan); font-family: var(--font-code); font-size: 0.9rem;">flex-direction</label>
+                        <select id="flex-dir" onchange="updateFlexDemo()">
+                            <option value="row">row</option>
+                            <option value="column">column</option>
+                            <option value="row-reverse">row-reverse</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <label style="color: var(--accent-cyan); font-family: var(--font-code); font-size: 0.9rem;">justify-content</label>
+                        <select id="justify-content" onchange="updateFlexDemo()">
+                            <option value="flex-start">flex-start</option>
+                            <option value="center">center</option>
+                            <option value="flex-end">flex-end</option>
+                            <option value="space-between">space-between</option>
+                            <option value="space-around">space-around</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <label style="color: var(--accent-cyan); font-family: var(--font-code); font-size: 0.9rem;">align-items</label>
+                        <select id="align-items" onchange="updateFlexDemo()">
+                            <option value="stretch">stretch</option>
+                            <option value="flex-start">flex-start</option>
+                            <option value="center">center</option>
+                            <option value="flex-end">flex-end</option>
+                        </select>
+                    </div>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <label style="color: var(--accent-cyan); font-family: var(--font-code); font-size: 0.9rem;">gap</label>
+                        <select id="gap" onchange="updateFlexDemo()">
+                            <option value="0px">0px</option>
+                            <option value="10px">10px</option>
+                            <option value="30px">30px</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="demo-flex-container" class="demo-container">
+                    <div class="demo-item">1</div>
+                    <div class="demo-item" style="padding: 30px;">2</div>
+                    <div class="demo-item">3</div>
+                </div>
+                
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🧒 Flex Item Properties (For the Children)</h2>
+            <p>Usually, the parent container does all the work. But sometimes, you want a specific child item to break the rules or take up more space.</p>
+            <p>You apply these properties directly to the <em>child element</em>:</p>
+            
+            <ul>
+                <li><strong><code>flex-grow</code></strong>: Dictates how much of the "leftover" empty space an item should grab. If you give one item <code>flex-grow: 1;</code>, it will stretch to fill all remaining empty space!</li>
+                <li><strong><code>flex-shrink</code></strong>: Determines how an item shrinks if there isn't enough space.</li>
+                <li><strong><code>flex-basis</code></strong>: The default starting size of an element before it grows or shrinks (kind of like <code>width</code>, but smarter).</li>
+            </ul>
+
+            <div class="code-window">
+<pre><code><span class="sy-sel">.container</span> {
+  <span class="sy-prop">display</span>: <span class="sy-val">flex</span>;
+}
+<span class="sy-sel">.greedy-child</span> {
+  <span class="sy-prop">flex-grow</span>: <span class="sy-val">1</span>; <span class="sy-cmt">/* I will eat all the remaining space! */</span>
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🏋️‍♂️ Practice Exercises</h2>
+            <p>Open your code editor. Create an HTML file with a <code>&lt;div class="container"&gt;</code> that contains three <code>&lt;div class="box"&gt;</code> elements.</p>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 1: Activate Flexbox</h4>
+                <p>In your CSS, target the <code>.container</code> and activate the Flexbox system. What happens to the boxes?</p>
+                <button class="btn-hint" onclick="toggleElement('hint1')">💡 Show Hint</button>
+                <div id="hint1" class="hint-content">
+                    <code>.container { display: flex; }</code><br>
+                    The boxes should immediately jump into a horizontal row side-by-side!
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 2: Perfect Centering</h4>
+                <p>Give your <code>.container</code> a height of 300px. Now, use Flexbox properties to center the boxes <em>perfectly</em> in the middle of the container, both horizontally and vertically.</p>
+                <button class="btn-hint" onclick="toggleElement('hint2')">💡 Show Hint</button>
+                <div id="hint2" class="hint-content">
+                    You need two properties! One for the main axis, one for the cross axis.<br>
+                    <code>justify-content: center;</code><br>
+                    <code>align-items: center;</code>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 3: Breathing Room</h4>
+                <p>The boxes look crowded. Add 25px of space between each box without using margins.</p>
+                <button class="btn-hint" onclick="toggleElement('hint3')">💡 Show Hint</button>
+                <div id="hint3" class="hint-content">
+                    Apply this to the <code>.container</code>: <br>
+                    <code>gap: 25px;</code>
+                </div>
+            </div>
+        </section>
+
+        <section class="card challenge-box">
+            <h4>🔥 Mini Challenge: The Modern Navbar</h4>
+            <p>Almost every modern website navigation bar is built with Flexbox. Let's build one!</p>
+            <p><strong>HTML:</strong> Create a <code>&lt;nav class="navbar"&gt;</code>. Inside it, place an <code>&lt;h1&gt;</code> for the Logo on the left, and a <code>&lt;div class="links"&gt;</code> on the right containing three <code>&lt;a&gt;</code> tags.</p>
+            <p><strong>CSS Goal:</strong> Use Flexbox on the <code>.navbar</code> to push the Logo to the far left edge, and the Links div to the far right edge.</p>
+            
+            <button class="collapsible-btn" style="color: var(--accent-yellow);" onclick="toggleElement('challenge-answer')">👀 Show Solution</button>
+            <div id="challenge-answer" class="collapsible-content">
+                <p>The secret is <code>space-between</code>!</p>
+<pre style="background: transparent; padding: 0;"><code><span class="sy-sel">.navbar</span> {
+  <span class="sy-prop">display</span>: <span class="sy-val">flex</span>;
+  <span class="sy-prop">justify-content</span>: <span class="sy-val">space-between</span>; <span class="sy-cmt">/* Pushes items to opposite edges */</span>
+  <span class="sy-prop">align-items</span>: <span class="sy-val">center</span>; <span class="sy-cmt">/* Centers them vertically */</span>
+  <span class="sy-prop">padding</span>: <span class="sy-val">20px</span>;
+  <span class="sy-prop">background-color</span>: <span class="sy-val">#1e293b</span>;
+}
+
+<span class="sy-cmt">/* Bonus: Use flexbox on the links container to space them out too! */</span>
+<span class="sy-sel">.links</span> {
+  <span class="sy-prop">display</span>: <span class="sy-val">flex</span>;
+  <span class="sy-prop">gap</span>: <span class="sy-val">15px</span>;
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="card" style="border-left: 4px solid var(--accent-green); background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), transparent);">
+            <h2 style="color: var(--accent-green); border-bottom-color: var(--border-light);">🏠 Homework Project: Card Layout</h2>
+            <p>Your task is to build a responsive "Features" section for a website.</p>
+            <ol>
+                <li>Create a <code>header</code> at the top.</li>
+                <li>Below it, create a <code>&lt;div class="card-container"&gt;</code>.</li>
+                <li>Inside the container, create 3 separate <code>&lt;div class="feature-card"&gt;</code> elements with some text inside.</li>
+                <li>Use Flexbox on the <code>.card-container</code> to make the three cards sit in a horizontal row.</li>
+                <li>Use <code>justify-content: center;</code> and <code>gap: 30px;</code> to space them beautifully.</li>
+                <li>Create a <code>footer</code> at the bottom.</li>
+            </ol>
+        </section>
+
+        <section class="card">
+            <h2>📝 Session Summary</h2>
+            <ul>
+                <li><strong>Flexbox</strong> is a layout system designed for placing items in a single row or a single column.</li>
+                <li>To use it, you must apply <strong><code>display: flex;</code></strong> to the Parent Container.</li>
+                <li>The container controls its children using two axes: The <strong>Main Axis</strong> and the <strong>Cross Axis</strong>.</li>
+                <li><strong><code>justify-content</code></strong> aligns items along the Main Axis (e.g., center, space-between).</li>
+                <li><strong><code>align-items</code></strong> aligns items along the Cross Axis (e.g., center, stretch).</li>
+                <li><strong><code>flex-direction</code></strong> allows you to change the layout from a row to a column.</li>
+                <li><strong><code>gap</code></strong> is the modern, easy way to put space between flex items without using messy margins.</li>
+            </ul>
+        </section>
+
+        <div class="session-nav">
+            <a href="session4.html" class="nav-btn">⬅ Previous Session</a>
+            <a href="session6.html" class="nav-btn">Next Session ➡</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div style="margin-bottom: 1rem;">
+            <img src="../logo.png" alt="TechTicket Logo" style="max-height: 40px;" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'30\'><text x=\'5\' y=\'22\' font-family=\'Arial\' font-size=\'20\' font-weight=\'bold\' fill=\'%2306b6d4\'><tspan fill=\'%23f8fafc\'&gt;Tech&lt;/tspan&gt;Ticket</text></svg>'">
+        </div>
+        <p>© TechTicket Academy — Educational material for TechTicket students only. Redistribution is not allowed.</p>
+    </footer>
+
+    <script>
+        // 1. Copy Code Functionality
+        function copyCode(elementId, btn) {
+            const codeEl = document.getElementById(elementId);
+            const text = codeEl.innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "Copied! ✓";
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        // 2. Toggle Elements (Hints & Expandables)
+        function toggleElement(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+            
+            // If it's a collapsible button, toggle the arrow rotation
+            const btn = el.previousElementSibling;
+            if(btn && btn.classList.contains('collapsible-btn')) {
+                btn.classList.toggle('active');
+            }
+        }
+
+        // 3. Interactive Flexbox Demo Logic
+        function updateFlexDemo() {
+            const container = document.getElementById('demo-flex-container');
+            const dir = document.getElementById('flex-dir').value;
+            const justify = document.getElementById('justify-content').value;
+            const align = document.getElementById('align-items').value;
+            const gap = document.getElementById('gap').value;
+            
+            container.style.flexDirection = dir;
+            container.style.justifyContent = justify;
+            container.style.alignItems = align;
+            container.style.gap = gap;
+        }
+    </script>
+</body>
+</html>

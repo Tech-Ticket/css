@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTicket | Session 2 — CSS Selectors, Specificity, and the Cascade</title>
+    <link rel="icon" href="../logo.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === VARIABLES & THEME === */
+        :root {
+            --bg-main: #060b14;
+            --bg-card: #0f172a;
+            --bg-card-hover: #1e293b;
+            --bg-code: #020617;
+            
+            --color-text: #f8fafc;
+            --color-text-muted: #94a3b8;
+            
+            --accent-cyan: #06b6d4;
+            --accent-cyan-glow: rgba(6, 182, 212, 0.4);
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-purple: #8b5cf6;
+            
+            --border-color: #334155;
+            --border-light: #475569;
+            
+            --font-sans: 'Inter', sans-serif;
+            --font-code: 'Fira Code', monospace;
+            
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        /* === GLOBAL STYLES === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--color-text);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* === TYPOGRAPHY === */
+        h1, h2, h3, h4 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: 2.2rem; font-weight: 700; }
+        h2 { font-size: 1.7rem; color: var(--accent-cyan); display: flex; align-items: center; gap: 0.5rem; }
+        h3 { font-size: 1.3rem; color: var(--accent-blue); margin-top: 1.5rem; }
+        
+        p { margin-bottom: 1.2rem; }
+        ul, ol { margin-left: 1.5rem; margin-bottom: 1.2rem; }
+        li { margin-bottom: 0.5rem; }
+        
+        strong { color: var(--accent-cyan); font-weight: 600; }
+        em { color: var(--accent-yellow); font-style: normal; font-weight: 600; }
+
+        /* Inline Code */
+        code:not(pre code) {
+            background-color: var(--bg-code);
+            color: var(--accent-cyan);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-size: 0.9em;
+            border: 1px solid var(--border-color);
+        }
+
+        /* === LAYOUT === */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to bottom, #0f172a, var(--bg-main));
+            padding: 3rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .logo-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-container img {
+            max-height: 60px;
+            width: auto;
+        }
+
+        .course-title {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cards (Sections) */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-blue));
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-light);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card hr {
+            border: 0;
+            height: 1px;
+            background: var(--border-color);
+            margin: 2rem 0;
+        }
+
+        /* === CODE BLOCKS === */
+        .code-window {
+            background-color: var(--bg-code);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin: 1.5rem 0;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .code-header {
+            background-color: #0f172a;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mac-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .mac-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #f59e0b; }
+        .dot-green { background-color: #10b981; }
+
+        .code-label {
+            color: var(--color-text-muted);
+            font-family: var(--font-code);
+            font-size: 0.85rem;
+        }
+
+        .btn-copy {
+            background-color: transparent;
+            color: var(--color-text-muted);
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-copy:hover {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            background-color: rgba(6, 182, 212, 0.1);
+        }
+
+        .btn-copy.copied {
+            background-color: var(--accent-green);
+            border-color: var(--accent-green);
+            color: #fff;
+        }
+
+        pre {
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        pre code {
+            font-family: var(--font-code);
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+
+        /* Syntax Highlighting Classes */
+        .sy-tag { color: #ec4899; } /* Pink */
+        .sy-attr { color: #f59e0b; } /* Yellow */
+        .sy-val { color: #10b981; } /* Green */
+        .sy-sel { color: #3b82f6; } /* Blue */
+        .sy-prop { color: #06b6d4; } /* Cyan */
+        .sy-num { color: #8b5cf6; } /* Purple */
+        .sy-cmt { color: #64748b; font-style: italic; } /* Gray */
+
+        /* === DIAGRAMS === */
+        .diagram-box {
+            background-color: var(--bg-code);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 1rem;
+            overflow-x: auto;
+        }
+
+        /* === INTERACTIVE FEATURES === */
+        .btn {
+            background-color: var(--bg-code);
+            color: var(--color-text);
+            border: 1px solid var(--border-color);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: var(--font-sans);
+        }
+
+        .btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            background-color: rgba(6, 182, 212, 0.05);
+        }
+
+        /* Expandable Explanations */
+        .collapsible-btn {
+            background: none;
+            border: none;
+            color: var(--accent-blue);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 0;
+            font-family: var(--font-sans);
+            width: 100%;
+            text-align: left;
+        }
+
+        .collapsible-btn::before {
+            content: '▶';
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        .collapsible-btn.active::before {
+            transform: rotate(90deg);
+        }
+
+        .collapsible-content {
+            display: none;
+            padding: 1rem 1rem 0.5rem 1rem;
+            margin-top: 0.5rem;
+            background-color: rgba(15, 23, 42, 0.5);
+            border-left: 2px solid var(--accent-blue);
+            border-radius: 0 0 8px 0;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Hints */
+        .hint-content {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: rgba(6, 182, 212, 0.05);
+            border-left: 4px solid var(--accent-cyan);
+            border-radius: 0 4px 4px 0;
+            animation: fadeIn 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Exercises & Challenges */
+        .exercise-box {
+            background-color: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-left: 4px solid var(--accent-blue);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .challenge-box {
+            background-color: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-left: 4px solid var(--accent-yellow);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .challenge-box h4 { color: var(--accent-yellow); }
+
+        /* Interactive Demo */
+        .interactive-demo {
+            background-color: #1e293b;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .demo-sandbox {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 150px;
+            margin-bottom: 1.5rem;
+        }
+
+        .demo-target {
+            padding: 1rem 2rem;
+            background-color: #e2e8f0;
+            color: #334155;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .demo-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        /* Dynamic classes applied via JS for the demo */
+        .demo-element-style { background-color: #93c5fd !important; color: #1e3a8a !important; }
+        .demo-class-style { background-color: #86efac !important; color: #064e3b !important; }
+        .demo-id-style { background-color: #fca5a5 !important; color: #7f1d1d !important; border-color: #b91c1c !important; }
+        .demo-hover-style:hover { transform: scale(1.1); box-shadow: 0 10px 15px rgba(0,0,0,0.2); }
+
+        /* Navigation */
+        .session-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-btn {
+            background-color: var(--bg-card);
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            margin-top: 4rem;
+            background-color: #020617;
+            border-top: 1px solid var(--border-color);
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            .card { padding: 1.5rem; }
+            .session-nav { flex-direction: column; gap: 1rem; }
+            .nav-btn { text-align: center; width: 100%; }
+            .demo-controls { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="../logo.png" alt="TechTicket Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'50\'><text x=\'10\' y=\'35\' font-family=\'Arial\' font-size=\'30\' fill=\'%2306b6d4\' font-weight=\'bold\'>TechTicket</text></svg>'">
+        </div>
+        <div class="course-title">CSS Fundamentals and Modern Layouts</div>
+        <h1>Session 2 — CSS Selectors, Specificity, and the Cascade</h1>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>🎯 Session Overview</h2>
+            <p>Welcome to Session 2! Now that you know how to write basic CSS rules, we need to learn how to aim them. If you have 100 paragraphs on a page, how do you make just <em>one</em> of them red without affecting the others?</p>
+            <p>In this session, you will learn:</p>
+            <ul>
+                <li>How to use <strong>CSS Selectors</strong> to target specific elements accurately.</li>
+                <li>How to use <strong>Classes</strong> and <strong>IDs</strong>.</li>
+                <li>How to target elements inside other elements (Descendants & Children).</li>
+                <li>How to add interactive <strong>Hover Effects</strong>.</li>
+                <li>How browsers resolve conflicts using <strong>Specificity</strong> and the <strong>Cascade</strong>.</li>
+            </ul>
+        </section>
+
+        <section class="card" style="border-left: 4px solid var(--accent-yellow);">
+            <h3 style="margin-top: 0; color: var(--accent-yellow);">⏪ Quick Recap: Session 1</h3>
+            <p>Let's remember how CSS is written:</p>
+            <ul>
+                <li><strong>Selector:</strong> Tells the browser <em>what</em> to style (e.g., <code>h1</code>).</li>
+                <li><strong>Property:</strong> Tells the browser <em>what feature</em> to change (e.g., <code>color</code>).</li>
+                <li><strong>Value:</strong> The new setting (e.g., <code>blue</code>).</li>
+            </ul>
+            <p>Today, we are zooming in entirely on the <strong>Selector</strong> part of that rule.</p>
+        </section>
+
+        <section class="card">
+            <h2>🎯 Basic CSS Selectors</h2>
+            <p>The easiest way to target an HTML element is just to call it by its tag name. But what if we need to be more specific? Let's look at the "Big Three" selectors.</p>
+
+            <h3>1. Element Selector</h3>
+            <p>This targets <strong>every single element</strong> of that type on the page. Use this for general rules.</p>
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="mac-dot dot-red"></div><div class="mac-dot dot-yellow"></div><div class="mac-dot dot-green"></div></div>
+                    <span class="code-label">style.css</span>
+                    <button class="btn-copy" onclick="copyCode('code-elem', this)">Copy Code</button>
+                </div>
+<pre id="code-elem"><code><span class="sy-sel">h1</span> {
+    <span class="sy-prop">color</span>: <span class="sy-val">blue</span>;
+}</code></pre>
+            </div>
+
+            <h3>2. Class Selector (The Dot <code>.</code>)</h3>
+            <p>A <strong>Class</strong> is a custom label you give to an HTML element. You can give the same class to many elements! To select a class in CSS, you must put a <strong>dot (.)</strong> before its name.</p>
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="mac-dot dot-red"></div><div class="mac-dot dot-yellow"></div><div class="mac-dot dot-green"></div></div>
+                    <span class="code-label">HTML & CSS</span>
+                    <button class="btn-copy" onclick="copyCode('code-class', this)">Copy Code</button>
+                </div>
+<pre id="code-class"><code><span class="sy-cmt">&lt;!-- HTML --&gt;</span>
+<span class="sy-tag">&lt;p</span> <span class="sy-attr">class</span>=<span class="sy-val">"highlight"</span><span class="sy-tag">&gt;</span>Look at me!<span class="sy-tag">&lt;/p&gt;</span>
+<span class="sy-tag">&lt;p</span> <span class="sy-attr">class</span>=<span class="sy-val">"highlight"</span><span class="sy-tag">&gt;</span>Me too!<span class="sy-tag">&lt;/p&gt;</span>
+
+<span class="sy-cmt">/* CSS */</span>
+<span class="sy-sel">.highlight</span> {
+    <span class="sy-prop">color</span>: <span class="sy-val">red</span>;
+}</code></pre>
+            </div>
+
+            <h3>3. ID Selector (The Hashtag <code>#</code>)</h3>
+            <p>An <strong>ID</strong> is a unique identifier. It is like a fingerprint—an ID can only be used on <strong>ONE</strong> element per page. To select an ID in CSS, use a <strong>hashtag (#)</strong>.</p>
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="mac-dot dot-red"></div><div class="mac-dot dot-yellow"></div><div class="mac-dot dot-green"></div></div>
+                    <span class="code-label">HTML & CSS</span>
+                    <button class="btn-copy" onclick="copyCode('code-id', this)">Copy Code</button>
+                </div>
+<pre id="code-id"><code><span class="sy-cmt">&lt;!-- HTML --&gt;</span>
+<span class="sy-tag">&lt;h1</span> <span class="sy-attr">id</span>=<span class="sy-val">"main-title"</span><span class="sy-tag">&gt;</span>Welcome to TechTicket<span class="sy-tag">&lt;/h1&gt;</span>
+
+<span class="sy-cmt">/* CSS */</span>
+<span class="sy-sel">#main-title</span> {
+    <span class="sy-prop">font-size</span>: <span class="sy-num">40px</span>;
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🔗 Advanced Selectors: Grouping and Relationships</h2>
+            <p>CSS allows us to target elements based on their relationship to other elements.</p>
+
+            <h3>Group Selectors (The Comma <code>,</code>)</h3>
+            <p>If you want <code>h1</code>, <code>h2</code>, and <code>h3</code> to all share the same font, you don't need to write the rule three times. Just separate them with a comma!</p>
+            <div class="code-window">
+<pre><code><span class="sy-sel">h1, h2, h3</span> {
+    <span class="sy-prop">font-family</span>: <span class="sy-val">Arial, sans-serif</span>;
+}</code></pre>
+            </div>
+
+            <h3>Descendant Selectors (The Space <code> </code>)</h3>
+            <p>If you want to target a paragraph, but ONLY if it is inside a <code>&lt;div&gt;</code>, use a space between the selectors.</p>
+            <div class="code-window">
+<pre><code><span class="sy-cmt">/* Targets any &lt;p&gt; that lives anywhere inside a &lt;div&gt; */</span>
+<span class="sy-sel">div p</span> {
+    <span class="sy-prop">color</span>: <span class="sy-val">green</span>;
+}</code></pre>
+            </div>
+
+            <h3>Child Selectors (The Greater-Than <code>&gt;</code>)</h3>
+            <p>Similar to Descendant, but stricter. It targets elements that are <em>direct children</em> (immediately inside) the parent, not grandchildren.</p>
+            <div class="code-window">
+<pre><code><span class="sy-cmt">/* Targets &lt;p&gt; ONLY if it is directly inside the &lt;div&gt; */</span>
+<span class="sy-sel">div &gt; p</span> {
+    <span class="sy-prop">color</span>: <span class="sy-val">orange</span>;
+}</code></pre>
+            </div>
+
+            <button class="collapsible-btn" onclick="toggleElement('explain-desc-child')">Wait, what is the difference between Descendant and Child?</button>
+            <div id="explain-desc-child" class="collapsible-content">
+                <p>Imagine this HTML:</p>
+                <p><code>&lt;div&gt; <br>&nbsp;&nbsp;&lt;p&gt;I am a child!&lt;/p&gt;<br>&nbsp;&nbsp;&lt;section&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;I am a grandchild!&lt;/p&gt;<br>&nbsp;&nbsp;&lt;/section&gt;<br>&lt;/div&gt;</code></p>
+                <p><strong>Descendant (<code>div p</code>)</strong> will color BOTH paragraphs, because they both live inside the div eventually.</p>
+                <p><strong>Child (<code>div &gt; p</code>)</strong> will ONLY color the first paragraph, because the second one is a child of the <code>&lt;section&gt;</code>, not the <code>&lt;div&gt;</code> directly!</p>
+            </div>
+
+            <hr>
+
+            <h3>✨ Pseudo-Classes (The Colon <code>:</code>)</h3>
+            <p>A pseudo-class targets an element only when it is in a <em>specific state</em>. The most famous one is <code>:hover</code>, which triggers when the user's mouse pointer is over the element.</p>
+            <div class="code-window">
+<pre><code><span class="sy-sel">button:hover</span> {
+    <span class="sy-prop">background-color</span>: <span class="sy-val">blue</span>;
+}</code></pre>
+            </div>
+            
+            <div style="text-align: center; margin-top: 1rem;">
+                <button class="btn" style="border-color: var(--accent-blue); padding: 10px 20px;">Hover over me!</button>
+                <style>
+                    /* Inline style just for this specific demo button */
+                    .btn:hover { background-color: var(--accent-blue); color: white; }
+                </style>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>⚖️ CSS Specificity (The Point System)</h2>
+            <p>What happens if you accidentally write two CSS rules that target the exact same element, but tell it to do opposite things?</p>
+            
+            <div class="code-window">
+<pre><code><span class="sy-cmt">/* In CSS: */</span>
+<span class="sy-sel">p</span> { <span class="sy-prop">color</span>: <span class="sy-val">blue</span>; }
+<span class="sy-sel">.highlight</span> { <span class="sy-prop">color</span>: <span class="sy-val">red</span>; }
+
+<span class="sy-cmt">&lt;!-- In HTML: --&gt;</span>
+<span class="sy-tag">&lt;p</span> <span class="sy-attr">class</span>=<span class="sy-val">"highlight"</span><span class="sy-tag">&gt;</span>What color am I?<span class="sy-tag">&lt;/p&gt;</span></code></pre>
+            </div>
+
+            <p>The browser has a "Point System" called <strong>Specificity</strong> to decide who wins. The rule with the most points wins!</p>
+
+            <div class="diagram-box">
+                <h4 style="color: var(--text-muted); margin-bottom: 0;">The Specificity Point System</h4>
+                <svg width="600" height="150" viewBox="0 0 600 150">
+                    <rect x="20" y="40" width="160" height="70" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+                    <text x="100" y="70" fill="#3b82f6" font-family="sans-serif" font-weight="bold" font-size="16" text-anchor="middle">Element (p)</text>
+                    <text x="100" y="95" fill="#f8fafc" font-family="monospace" font-size="18" text-anchor="middle">1 Point</text>
+                    
+                    <text x="200" y="85" fill="#94a3b8" font-size="24" font-weight="bold">&lt;</text>
+
+                    <rect x="220" y="40" width="160" height="70" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                    <text x="300" y="70" fill="#10b981" font-family="sans-serif" font-weight="bold" font-size="16" text-anchor="middle">Class (.box)</text>
+                    <text x="300" y="95" fill="#f8fafc" font-family="monospace" font-size="18" text-anchor="middle">10 Points</text>
+
+                    <text x="400" y="85" fill="#94a3b8" font-size="24" font-weight="bold">&lt;</text>
+
+                    <rect x="420" y="40" width="160" height="70" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+                    <text x="500" y="70" fill="#ef4444" font-family="sans-serif" font-weight="bold" font-size="16" text-anchor="middle">ID (#main)</text>
+                    <text x="500" y="95" fill="#f8fafc" font-family="monospace" font-size="18" text-anchor="middle">100 Points!</text>
+                </svg>
+            </div>
+            
+            <p>Because a Class (10 pts) beats an Element (1 pt), the paragraph in our example will be <strong>red</strong>!</p>
+        </section>
+
+        <section class="card">
+            <h2>🌊 The CSS Cascade</h2>
+            <p>Okay, so IDs beat Classes, and Classes beat Elements. But what if two rules have the <em>exact same</em> specificity points?</p>
+            <p>This is where the <strong>Cascade</strong> comes in. CSS stands for <em>Cascading</em> Style Sheets. The browser reads your CSS file from top to bottom, like a waterfall.</p>
+            <p><strong>Rule:</strong> If two selectors have the exact same specificity, the one written <em>last</em> wins!</p>
+
+            <div class="code-window">
+<pre><code><span class="sy-sel">.box</span> { <span class="sy-prop">background</span>: <span class="sy-val">green</span>; }
+<span class="sy-sel">.box</span> { <span class="sy-prop">background</span>: <span class="sy-val">purple</span>; } <span class="sy-cmt">/* This is written last, so it wins! */</span></code></pre>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🎮 Interactive Demo: Specificity Visualizer</h2>
+            <p>Let's see Specificity and the Cascade in real time. We have a target box below. Use the buttons to apply different CSS rules to it and see which one takes over!</p>
+
+            <div class="interactive-demo">
+                <div id="demo-target" class="demo-target">
+                    I am the target element!
+                </div>
+                
+                <div class="demo-controls">
+                    <button class="btn" onclick="toggleDemoClass('demo-element-style', 'Applying Element Style (1 pt) -> Light Blue', this)">1. Element Style</button>
+                    <button class="btn" onclick="toggleDemoClass('demo-class-style', 'Applying Class Style (10 pts) -> Light Green', this)">2. Class Style</button>
+                    <button class="btn" onclick="toggleDemoClass('demo-id-style', 'Applying ID Style (100 pts) -> Light Red', this)">3. ID Style</button>
+                    <button class="btn" onclick="toggleDemoClass('demo-hover-style', 'Hover Effect Added!', this)">4. Add Hover Effect</button>
+                </div>
+                <p id="demo-status" style="color: var(--color-text-muted); font-family: var(--font-code); text-align: center; height: 20px;">Ready.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🏋️ Practice Exercises</h2>
+            <p>Open your code editor (like VS Code), create an <code>index.html</code> and <code>style.css</code> file, and try these out!</p>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 1: Class Action</h4>
+                <p>In your HTML, create a paragraph with <code>class="warning"</code>. In your CSS, use a class selector to change its text color to orange.</p>
+                <button class="btn-hint" onclick="toggleElement('hint1')">💡 Show Hint</button>
+                <div id="hint1" class="hint-content">
+                    Remember, class selectors start with a dot!<br><code>.warning { color: orange; }</code>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 2: The Unique ID</h4>
+                <p>In your HTML, create an <code>&lt;h1&gt;</code> with <code>id="hero-title"</code>. In your CSS, use an ID selector to change its font size to 50px.</p>
+                <button class="btn-hint" onclick="toggleElement('hint2')">💡 Show Hint</button>
+                <div id="hint2" class="hint-content">
+                    Remember, ID selectors start with a hashtag!<br><code>#hero-title { font-size: 50px; }</code>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 3: Interactive Link</h4>
+                <p>Create a normal <code>&lt;a&gt;</code> link. Use the <code>:hover</code> pseudo-class to change the link's color to green when the mouse touches it.</p>
+                <button class="btn-hint" onclick="toggleElement('hint3')">💡 Show Hint</button>
+                <div id="hint3" class="hint-content">
+                    <code>a:hover { color: green; }</code>
+                </div>
+            </div>
+        </section>
+
+        <section class="card challenge-box">
+            <h4>🔥 Mini Challenge: The Nested Target</h4>
+            <p>Create this exact HTML structure:</p>
+            <div class="code-window" style="margin-bottom: 1rem;">
+<pre style="padding: 1rem;"><code><span class="sy-tag">&lt;div</span> <span class="sy-attr">class</span>=<span class="sy-val">"card"</span><span class="sy-tag">&gt;</span>
+  <span class="sy-tag">&lt;h2&gt;</span>Title 1<span class="sy-tag">&lt;/h2&gt;</span>
+  <span class="sy-tag">&lt;p&gt;</span>Paragraph 1<span class="sy-tag">&lt;/p&gt;</span>
+<span class="sy-tag">&lt;/div&gt;</span>
+<span class="sy-tag">&lt;h2&gt;</span>Title 2<span class="sy-tag">&lt;/h2&gt;</span>
+<span class="sy-tag">&lt;p&gt;</span>Paragraph 2<span class="sy-tag">&lt;/p&gt;</span></code></pre>
+            </div>
+            <p><strong>Your Goal:</strong> Write a single CSS rule that turns <em>Paragraph 1</em> green, but leaves Paragraph 2 alone. You are NOT allowed to add any new classes or IDs to the HTML!</p>
+            
+            <button class="btn-hint" onclick="toggleElement('hint4')" style="border-color: var(--accent-yellow); color: var(--accent-yellow);">👀 Show Solution</button>
+            <div id="hint4" class="hint-content" style="border-color: var(--accent-yellow);">
+                Use a descendant or child selector!<br>
+                <code>.card p { color: green; }</code>
+            </div>
+        </section>
+
+        <section class="card" style="border-left: 4px solid var(--accent-green);">
+            <h2 style="color: var(--accent-green); border-bottom-color: var(--border-color);">🏠 Homework Project</h2>
+            <p>Create a fresh HTML page containing three different sections (using <code>div</code> tags).</p>
+            <ul>
+                <li>Give the first div an ID of <code>#header</code>.</li>
+                <li>Give the other two divs a class of <code>.content-box</code>.</li>
+                <li>Write CSS to style the <code>#header</code> differently from the <code>.content-box</code> elements.</li>
+                <li>Add a button to the page and give it a cool <code>:hover</code> effect!</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>📝 Session Summary</h2>
+            <ul>
+                <li><strong>Element Selectors</strong> (<code>p</code>) target all elements of a type (1 Specificity point).</li>
+                <li><strong>Class Selectors</strong> (<code>.card</code>) target specific groups of elements (10 Specificity points).</li>
+                <li><strong>ID Selectors</strong> (<code>#main</code>) target one unique element (100 Specificity points).</li>
+                <li><strong>Combinators</strong> like the space (Descendant) and <code>></code> (Child) allow you to target elements based on where they live inside the HTML.</li>
+                <li><strong>Pseudo-classes</strong> like <code>:hover</code> trigger styles based on user interactions.</li>
+                <li>The <strong>Cascade</strong> means that if specificities are perfectly tied, the rule written lowest down in your CSS file wins!</li>
+            </ul>
+        </section>
+
+        <div class="session-nav">
+            <a href="session2.html" class="nav-btn">⬅ Previous Session</a>
+            <a href="session4.html" class="nav-btn">Next Session ➡</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div style="margin-bottom: 1rem;">
+            <img src="../logo.png" alt="TechTicket Logo" style="max-height: 40px;" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'30\'><text x=\'5\' y=\'22\' font-family=\'Arial\' font-size=\'20\' font-weight=\'bold\' fill=\'%2306b6d4\'><tspan fill=\'%23f8fafc\'&gt;Tech&lt;/tspan&gt;Ticket</text></svg>'">
+        </div>
+        <p>© TechTicket Academy — Educational material for TechTicket students only. Redistribution is not allowed.</p>
+    </footer>
+
+    <script>
+        // 1. Copy Code Functionality
+        function copyCode(elementId, btn) {
+            const codeEl = document.getElementById(elementId);
+            const text = codeEl.innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "Copied! ✓";
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        // 2. Toggle Elements (Hints & Expandables)
+        function toggleElement(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+            
+            // If it's a collapsible button, toggle the arrow rotation
+            const btn = el.previousElementSibling;
+            if(btn && btn.classList.contains('collapsible-btn')) {
+                btn.classList.toggle('active');
+            }
+        }
+
+        // 3. Interactive Demo Logic (Specificity)
+        function toggleDemoClass(className, statusMsg, btn) {
+            const target = document.getElementById('demo-target');
+            const status = document.getElementById('demo-status');
+            
+            // Toggle the class on the target element
+            target.classList.toggle(className);
+            
+            // Toggle active state on button
+            btn.classList.toggle('active');
+            if (btn.classList.contains('active')) {
+                btn.style.backgroundColor = "var(--accent-blue)";
+                btn.style.color = "white";
+            } else {
+                btn.style.backgroundColor = "var(--bg-code)";
+                btn.style.color = "var(--color-text)";
+            }
+            
+            // Update status text
+            status.innerText = statusMsg;
+            setTimeout(() => {
+                status.innerText = "Observe how ID (Red) beats Class (Green), and Class beats Element (Blue)!";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

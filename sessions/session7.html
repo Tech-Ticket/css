@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTicket | Session 7 - Responsive Design & Media Queries</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === CSS VARIABLES & THEME === */
+        :root {
+            /* Colors */
+            --bg-base: #060b14;
+            --bg-card: #0f172a;
+            --bg-code: #020617;
+            
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            
+            --accent-cyan: #06b6d4;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            
+            --border-color: #334155;
+            --border-light: #475569;
+            
+            /* Typography */
+            --font-sans: 'Inter', sans-serif;
+            --font-code: 'Fira Code', monospace;
+            
+            /* Shadows & Radius */
+            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 15px rgba(6, 182, 212, 0.3);
+            
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            
+            /* Transitions */
+            --transition: all 0.3s ease;
+        }
+
+        /* === GLOBAL STYLES === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* === TYPOGRAPHY === */
+        h1, h2, h3, h4 {
+            color: #ffffff;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: 2.2rem; font-weight: 700; text-align: center; }
+        
+        h2 { 
+            font-size: 1.7rem; 
+            color: var(--accent-cyan); 
+            display: flex; 
+            align-items: center; 
+            gap: 0.5rem; 
+            border-bottom: 2px solid var(--border-color); 
+            padding-bottom: 0.5rem; 
+            margin-top: 2rem; 
+        }
+        
+        h3 { font-size: 1.3rem; color: var(--accent-blue); margin-top: 1.5rem; }
+        
+        p { margin-bottom: 1.2rem; }
+        ul, ol { margin-left: 1.5rem; margin-bottom: 1.2rem; }
+        li { margin-bottom: 0.5rem; }
+        
+        strong { color: var(--accent-cyan); font-weight: 600; }
+        em { color: var(--accent-yellow); font-style: normal; font-weight: 600; }
+
+        code:not(pre code) {
+            background-color: var(--bg-code);
+            color: var(--accent-cyan);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: var(--font-code);
+            font-size: 0.9em;
+            border: 1px solid var(--border-color);
+        }
+
+        /* === LAYOUT === */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(to bottom, #0f172a, var(--bg-base));
+            padding: 3rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .logo-container { margin-bottom: 1.5rem; }
+        .logo-container img { max-height: 60px; width: auto; }
+
+        .course-title {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cards (Sections) */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-blue));
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-light);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        /* === CODE BLOCKS === */
+        .code-window {
+            background-color: var(--bg-code);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin: 1.5rem 0;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .code-header {
+            background-color: #0f172a;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mac-dots { display: flex; gap: 6px; }
+        .mac-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #f59e0b; }
+        .dot-green { background-color: #10b981; }
+
+        .btn-copy {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+        }
+
+        .btn-copy:hover {
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            background-color: rgba(6, 182, 212, 0.1);
+        }
+
+        .btn-copy.copied {
+            background-color: var(--accent-green);
+            border-color: var(--accent-green);
+            color: #fff;
+        }
+
+        pre {
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        pre code {
+            font-family: var(--font-code);
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+        }
+
+        /* Syntax Highlighting */
+        .sy-tag { color: #ec4899; } /* Pink */
+        .sy-attr { color: #f59e0b; } /* Yellow */
+        .sy-val { color: #10b981; } /* Green */
+        .sy-sel { color: #3b82f6; } /* Blue */
+        .sy-prop { color: #06b6d4; } /* Cyan */
+        .sy-num { color: #8b5cf6; } /* Purple */
+        .sy-cmt { color: #64748b; font-style: italic; } /* Gray */
+        .sy-media { color: #f43f5e; font-weight: bold; } /* Red for @media */
+
+        /* === DIAGRAMS & VISUALS === */
+        .diagram-box {
+            background-color: var(--bg-code);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 1rem;
+            overflow-x: auto;
+        }
+
+        /* === INTERACTIVE DEMO === */
+        .interactive-demo {
+            background-color: var(--bg-code);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .demo-container-wrapper {
+            background-color: #1e293b;
+            border: 2px dashed #475569;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 0 auto;
+            transition: width 0.4s ease; /* Smooth resizing */
+            width: 100%; /* Default Full */
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Demo Layouts */
+        .demo-layout {
+            display: flex;
+            gap: 10px;
+            transition: all 0.4s ease;
+        }
+
+        .demo-layout.mobile {
+            flex-direction: column;
+        }
+
+        .demo-layout.tablet {
+            flex-wrap: wrap;
+        }
+        .demo-layout.tablet > div {
+            flex: 1 1 45%; /* Take up approx half width */
+        }
+
+        .demo-item {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: white;
+            padding: 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-align: center;
+            flex: 1;
+            border: 2px solid #020617;
+        }
+
+        .demo-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-demo {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--accent-blue);
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-demo:hover, .btn-demo.active {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        /* === INTERACTIVE FEATURES === */
+        /* Expandable Explanations */
+        .collapsible-btn {
+            background: transparent;
+            color: var(--accent-blue);
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 0;
+            font-family: var(--font-sans);
+            width: 100%;
+            text-align: left;
+        }
+
+        .collapsible-btn::before {
+            content: '▶';
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        .collapsible-btn.active::before {
+            transform: rotate(90deg);
+        }
+
+        .collapsible-content {
+            display: none;
+            padding: 1rem 1rem 0.5rem 1rem;
+            margin-top: 0.5rem;
+            background-color: rgba(15, 23, 42, 0.5);
+            border-left: 2px solid var(--accent-blue);
+            border-radius: 0 0 8px 0;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Exercises & Hints */
+        .exercise-box {
+            background-color: rgba(59, 130, 246, 0.05);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .challenge-box {
+            background-color: rgba(245, 158, 11, 0.05);
+            border-left: 4px solid var(--accent-yellow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .btn-hint {
+            background-color: #1e293b;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .btn-hint:hover {
+            background-color: #334155;
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .hint-content {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: rgba(6, 182, 212, 0.05);
+            border-radius: var(--radius-sm);
+            border: 1px dashed var(--accent-cyan);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === NAVIGATION & FOOTER === */
+        .session-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-btn {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: bold;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            text-align: center;
+            flex: 1;
+            margin: 0 0.5rem;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            background-color: #020617;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            .session-nav { flex-direction: column; gap: 1rem; }
+            .nav-btn { margin: 0; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="../logo.png" alt="TechTicket Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'250\' height=\'60\'><text x=\'10\' y=\'45\' font-family=\'Arial\' font-size=\'35\' font-weight=\'bold\' fill=\'%2306b6d4\'><tspan fill=\'%23f8fafc\'&gt;Tech&lt;/tspan&gt;Ticket</text></svg>'">
+        </div>
+        <div class="course-title">CSS Fundamentals and Modern Layouts</div>
+        <h1>Session 7 — Responsive Design & Media Queries</h1>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>🎯 Session Overview</h2>
+            <p>Have you ever opened a website on your phone, and the text was so tiny you had to pinch and zoom just to read it? That happens when a website is NOT responsive.</p>
+            <p>Today, people browse the web on giant desktop monitors, regular laptops, tablets, and tiny smartphones. A modern website MUST look perfect on all of them.</p>
+            <p>In this session, you will learn:</p>
+            <ul>
+                <li>What <strong>Responsive Design</strong> means.</li>
+                <li>How to use <strong>Media Queries</strong> (<code>@media</code>) to change your CSS based on screen size.</li>
+                <li>What <strong>Breakpoints</strong> are (Mobile, Tablet, Desktop).</li>
+                <li>How to make your Flexbox and Grid layouts magically adapt to any screen.</li>
+                <li>How to stop images from breaking your layout.</li>
+            </ul>
+        </section>
+
+        <section class="card" style="border-left: 4px solid var(--accent-yellow);">
+            <h3 style="margin-top: 0; color: var(--accent-yellow);">⏪ Quick Recap: Session 6 (CSS Grid)</h3>
+            <p>In our last session, we learned how to build complex 2D layouts using CSS Grid:</p>
+            <ul>
+                <li>We used <code>display: grid;</code> to create a container.</li>
+                <li>We defined columns using <code>grid-template-columns</code> and the magic <code>fr</code> unit.</li>
+                <li>We placed items exactly where we wanted them.</li>
+            </ul>
+            <p>But a 3-column grid that looks great on a laptop will look terribly squished on a mobile phone! Let's fix that.</p>
+        </section>
+
+        <section class="card">
+            <h2>📱 What is Responsive Design?</h2>
+            <p><strong>Responsive Design</strong> is a way of writing CSS so that your website's layout automatically adjusts and "responds" to the size of the user's screen.</p>
+            <p>Instead of building three separate websites (one for phone, one for tablet, one for desktop), you build ONE website with CSS rules that say: <em>"If the screen is small, stack the boxes vertically. If the screen is wide, put them side-by-side."</em></p>
+
+            <h3>The Viewport</h3>
+            <p>The <strong>Viewport</strong> is the visible area of a web page on a user's device. On a phone, the viewport is narrow (maybe 390px wide). On a desktop, it's very wide (maybe 1920px wide).</p>
+
+            <div class="diagram-box">
+                <svg viewBox="0 0 600 200" width="100%">
+                    <rect x="20" y="40" width="260" height="140" rx="8" fill="none" stroke="#334155" stroke-width="3"/>
+                    <rect x="30" y="50" width="240" height="20" rx="4" fill="#3b82f6"/>
+                    <rect x="30" y="80" width="75" height="90" rx="4" fill="#10b981"/>
+                    <rect x="112" y="80" width="75" height="90" rx="4" fill="#10b981"/>
+                    <rect x="195" y="80" width="75" height="90" rx="4" fill="#10b981"/>
+                    <text x="150" y="25" fill="#f8fafc" font-family="sans-serif" font-weight="bold" text-anchor="middle">Desktop Viewport</text>
+
+                    <path d="M 310 110 L 360 110" stroke="#06b6d4" stroke-width="4" marker-end="url(#arrow-cyan)"/>
+                    <text x="335" y="95" fill="#06b6d4" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Resize</text>
+
+                    <rect x="410" y="10" width="100" height="170" rx="8" fill="none" stroke="#334155" stroke-width="3"/>
+                    <rect x="420" y="20" width="80" height="20" rx="4" fill="#3b82f6"/>
+                    <rect x="420" y="50" width="80" height="35" rx="4" fill="#10b981"/>
+                    <rect x="420" y="95" width="80" height="35" rx="4" fill="#10b981"/>
+                    <rect x="420" y="140" width="80" height="30" rx="4" fill="#10b981"/>
+                    <text x="460" y="-5" fill="#f8fafc" font-family="sans-serif" font-weight="bold" text-anchor="middle">Mobile Viewport</text>
+
+                    <defs>
+                        <marker id="arrow-cyan" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                            <path d="M0,0 L0,6 L9,3 z" fill="#06b6d4" />
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+            <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">Notice how the 3 columns on desktop turn into 1 stacked column on mobile.</p>
+        </section>
+
+        <section class="card">
+            <h2>📏 Media Queries & Breakpoints</h2>
+            <p>How do we actually tell the browser to change the design based on size? We use an "At-Rule" called <strong><code>@media</code></strong>.</p>
+            <p>A Media Query is basically an <code>if</code> statement for CSS. It says: <em>"If the screen width is less than 768px, apply these special CSS rules."</em></p>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="mac-dot dot-red"></div><div class="mac-dot dot-yellow"></div><div class="mac-dot dot-green"></div></div>
+                    <button class="btn-copy" onclick="copyCode('code-media', this)">Copy Code</button>
+                </div>
+<pre id="code-media"><code><span class="sy-cmt">/* Default Style (Desktop) */</span>
+<span class="sy-sel">body</span> {
+  <span class="sy-prop">background-color</span>: <span class="sy-val">darkblue</span>;
+}
+
+<span class="sy-cmt">/* Media Query for smaller screens (Tablets/Phones) */</span>
+<span class="sy-media">@media</span> (<span class="sy-prop">max-width</span>: <span class="sy-val">768px</span>) {
+  <span class="sy-sel">body</span> {
+    <span class="sy-prop">background-color</span>: <span class="sy-val">lightblue</span>; <span class="sy-cmt">/* Overrides the default! */</span>
+  }
+}</code></pre>
+            </div>
+
+            <button class="collapsible-btn" onclick="toggleElement('explain-breakpoints')">What is a Breakpoint?</button>
+            <div id="explain-breakpoints" class="collapsible-content">
+                <p>A <strong>Breakpoint</strong> is the exact pixel width where your design "breaks" and needs to change. Common breakpoints used by professionals are:</p>
+                <ul>
+                    <li><code>max-width: 480px</code> (Mobile Phones)</li>
+                    <li><code>max-width: 768px</code> (Tablets like iPads)</li>
+                    <li><code>max-width: 1024px</code> (Laptops/Desktops)</li>
+                </ul>
+                <p>You can have multiple <code>@media</code> blocks in your CSS to handle every device perfectly!</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>✨ Interactive Demo: The Resize Simulator</h2>
+            <p>Click the buttons below to simulate what the user's viewport looks like. Watch how the layout (and background color) changes based on the screen width!</p>
+
+            <div class="interactive-demo">
+                <div class="demo-controls">
+                    <button class="btn-demo active" onclick="changeViewport('100%', this)">Desktop View</button>
+                    <button class="btn-demo" onclick="changeViewport('768px', this)">Tablet View</button>
+                    <button class="btn-demo" onclick="changeViewport('390px', this)">Mobile View</button>
+                </div>
+
+                <div id="demo-viewport" class="demo-container-wrapper">
+                    <div id="demo-layout" class="demo-layout">
+                        <div class="demo-item">Item 1</div>
+                        <div class="demo-item">Item 2</div>
+                        <div class="demo-item">Item 3</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🔄 Responsive Flexbox & Grid Layouts</h2>
+            
+            <h3>Flexbox: Wrapping</h3>
+            <p>If you have a Flexbox row of items, and the screen gets too small, they will squish together and look awful. To fix this, we allow the items to wrap onto a new line using <code>flex-wrap</code>.</p>
+            <div class="code-window">
+<pre><code><span class="sy-sel">.container</span> {
+  <span class="sy-prop">display</span>: <span class="sy-val">flex</span>;
+  <span class="sy-prop">flex-wrap</span>: <span class="sy-val">wrap</span>; <span class="sy-cmt">/* If items run out of room, move to next line! */</span>
+}</code></pre>
+            </div>
+
+            <h3>Grid: Changing Columns with Media Queries</h3>
+            <p>With CSS Grid, you can easily use Media Queries to change the number of columns. For example, 3 columns on desktop, 1 column on mobile.</p>
+            <div class="code-window">
+<pre><code><span class="sy-cmt">/* Default: 3 columns */</span>
+<span class="sy-sel">.grid-container</span> {
+  <span class="sy-prop">display</span>: <span class="sy-val">grid</span>;
+  <span class="sy-prop">grid-template-columns</span>: <span class="sy-val">1fr 1fr 1fr</span>;
+}
+
+<span class="sy-cmt">/* On mobile: Change to 1 column */</span>
+<span class="sy-media">@media</span> (<span class="sy-prop">max-width</span>: <span class="sy-val">600px</span>) {
+  <span class="sy-sel">.grid-container</span> {
+    <span class="sy-prop">grid-template-columns</span>: <span class="sy-val">1fr</span>;
+  }
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🖼️ Responsive Images</h2>
+            <p>If you put a giant 1000px wide image on a mobile phone screen that is only 400px wide, the image will burst out of the screen, causing a terrible horizontal scrollbar.</p>
+            <p>To fix this, we apply a golden rule to all images in our CSS:</p>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="mac-dot dot-red"></div><div class="mac-dot dot-yellow"></div><div class="mac-dot dot-green"></div></div>
+                    <button class="btn-copy" onclick="copyCode('code-images', this)">Copy Code</button>
+                </div>
+<pre id="code-images"><code><span class="sy-sel">img</span> {
+  <span class="sy-prop">max-width</span>: <span class="sy-val">100%</span>;
+  <span class="sy-prop">height</span>: <span class="sy-val">auto</span>;
+}</code></pre>
+            </div>
+            
+            <button class="collapsible-btn" onclick="toggleElement('explain-images')">Why does this work?</button>
+            <div id="explain-images" class="collapsible-content">
+                <p><code>max-width: 100%;</code> tells the image: <em>"You can be your normal size, BUT if your parent container is smaller than you, shrink down so you never exceed 100% of the container's width."</em></p>
+                <p><code>height: auto;</code> ensures that when the image shrinks, it doesn't get stretched or distorted out of proportion.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🏋️‍♂️ Practice Exercises</h2>
+            <p>Open your code editor. Create an HTML file and link a CSS file.</p>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 1: Color Shifter</h4>
+                <p>Set your <code>body</code> background color to <code>blue</code>. Write a Media Query so that if the screen is smaller than <code>600px</code> (max-width), the background color turns <code>red</code>.</p>
+                <button class="btn-hint" onclick="toggleElement('hint1')">💡 Show Hint</button>
+                <div id="hint1" class="hint-content">
+                    <code>@media (max-width: 600px) { body { background-color: red; } }</code><br>
+                    To test it, drag the edge of your browser window to make it smaller!
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 2: The Flex Wrap</h4>
+                <p>Create a Flexbox container with 5 boxes inside. Give each box a fixed width of <code>200px</code>. Add the <code>flex-wrap: wrap;</code> property to the container and shrink your browser window to see them drop to the next line.</p>
+                <button class="btn-hint" onclick="toggleElement('hint2')">💡 Show Hint</button>
+                <div id="hint2" class="hint-content">
+                    Make sure the parent has <code>display: flex;</code> and <code>flex-wrap: wrap;</code>.
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 3: Safe Images</h4>
+                <p>Add a very large image to your HTML file. In your CSS, apply the golden rule (<code>max-width: 100%; height: auto;</code>) so it never breaks your layout.</p>
+                <button class="btn-hint" onclick="toggleElement('hint3')">💡 Show Hint</button>
+                <div id="hint3" class="hint-content">
+                    Just target the <code>img</code> tag directly in your CSS. No classes needed for this general rule.
+                </div>
+            </div>
+        </section>
+
+        <section class="card challenge-box">
+            <h4>🔥 Mini Challenge: The Shifting Grid</h4>
+            <p>Create an HTML <code>&lt;div class="grid-gallery"&gt;</code> containing 4 items.</p>
+            <p><strong>Your Goal:</strong></p>
+            <ol>
+                <li>By default (Desktop), set the grid to have <strong>4 columns</strong> (<code>1fr 1fr 1fr 1fr</code>).</li>
+                <li>Write a Media Query for Tablet (<code>max-width: 800px</code>) that changes the grid to <strong>2 columns</strong> (<code>1fr 1fr</code>).</li>
+                <li>Write a second Media Query for Mobile (<code>max-width: 500px</code>) that changes the grid to <strong>1 column</strong> (<code>1fr</code>).</li>
+            </ol>
+            
+            <button class="btn-hint" onclick="toggleElement('challenge-answer')" style="border-color: var(--accent-yellow); color: var(--accent-yellow);">👀 Show Solution</button>
+            <div id="challenge-answer" class="hint-content" style="border-color: var(--accent-yellow);">
+<pre style="background: transparent; padding: 0;"><code><span class="sy-sel">.grid-gallery</span> { <span class="sy-prop">display</span>: <span class="sy-val">grid</span>; <span class="sy-prop">grid-template-columns</span>: <span class="sy-val">1fr 1fr 1fr 1fr</span>; }
+
+<span class="sy-media">@media</span> (<span class="sy-prop">max-width</span>: <span class="sy-val">800px</span>) {
+  <span class="sy-sel">.grid-gallery</span> { <span class="sy-prop">grid-template-columns</span>: <span class="sy-val">1fr 1fr</span>; }
+}
+
+<span class="sy-media">@media</span> (<span class="sy-prop">max-width</span>: <span class="sy-val">500px</span>) {
+  <span class="sy-sel">.grid-gallery</span> { <span class="sy-prop">grid-template-columns</span>: <span class="sy-val">1fr</span>; }
+}</code></pre>
+            </div>
+        </section>
+
+        <section class="card" style="border-left: 4px solid var(--accent-green); background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), transparent);">
+            <h2 style="color: var(--accent-green); border-bottom-color: var(--border-light);">🏠 Homework Project: Fully Responsive Page</h2>
+            <p>Combine everything you know to build a complete, responsive webpage.</p>
+            <ul>
+                <li>Create a Header, a Main Content area, and a Footer.</li>
+                <li>In the Main Content area, create a 3-column Grid layout for "My Projects" or "Favorite Games".</li>
+                <li>Add images to your grid cells and make sure they are responsive!</li>
+                <li>Use Media Queries to ensure that on a mobile phone (<code>max-width: 600px</code>), the grid collapses into a single column so the user can easily scroll down to read it.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>📝 Session Summary</h2>
+            <ul>
+                <li><strong>Responsive Design</strong> ensures websites look good and function perfectly on any device (desktop, tablet, mobile).</li>
+                <li>The <strong>Viewport</strong> is the visible area of the screen the user is looking through.</li>
+                <li><strong><code>@media (max-width: ...px)</code></strong> allows you to apply CSS rules ONLY when the screen is smaller than the breakpoint you set.</li>
+                <li>Using <strong>Flexbox (with <code>flex-wrap</code>)</strong> and <strong>CSS Grid</strong> are the modern ways to build layouts that adapt to screen sizes.</li>
+                <li>Images should always have <strong><code>max-width: 100%; height: auto;</code></strong> so they never break out of their containers on small screens!</li>
+            </ul>
+        </section>
+
+        <div class="session-nav">
+            <a href="session6.html" class="nav-btn">⬅ Previous Session</a>
+            <a href="session8.html" class="nav-btn">Next Session ➡</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div style="margin-bottom: 1rem;">
+            <img src="../logo.png" alt="TechTicket Logo" style="max-height: 40px;" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'30\'><text x=\'5\' y=\'22\' font-family=\'Arial\' font-size=\'20\' font-weight=\'bold\' fill=\'%2306b6d4\'><tspan fill=\'%23f8fafc\'&gt;Tech&lt;/tspan&gt;Ticket</text></svg>'">
+        </div>
+        <p>© TechTicket Academy — Educational material for TechTicket students only. Redistribution is not allowed.</p>
+    </footer>
+
+    <script>
+        // 1. Copy Code Functionality
+        function copyCode(elementId, btn) {
+            const codeEl = document.getElementById(elementId);
+            const text = codeEl.innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "Copied! ✓";
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        // 2. Toggle Elements (Hints & Expandables)
+        function toggleElement(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+            
+            // If it's a collapsible button, toggle the arrow rotation
+            const btn = el.previousElementSibling;
+            if(btn && btn.classList.contains('collapsible-btn')) {
+                btn.classList.toggle('active');
+            }
+        }
+
+        // 3. Interactive Demo Logic (Viewport Simulator)
+        function changeViewport(width, btn) {
+            // Update wrapper width to simulate viewport
+            const wrapper = document.getElementById('demo-viewport');
+            wrapper.style.width = width;
+
+            // Update active button state
+            const buttons = document.querySelectorAll('.demo-controls .btn-demo');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Apply specific classes to simulate media queries internally
+            const layout = document.getElementById('demo-layout');
+            layout.className = 'demo-layout'; // reset
+            
+            if (width === '390px') {
+                layout.classList.add('mobile');
+                wrapper.style.backgroundColor = '#ef4444'; // Red background for mobile
+            } else if (width === '768px') {
+                layout.classList.add('tablet');
+                wrapper.style.backgroundColor = '#f59e0b'; // Yellow background for tablet
+            } else {
+                wrapper.style.backgroundColor = '#1e293b'; // Default background for desktop
+            }
+        }
+    </script>
+</body>
+</html>

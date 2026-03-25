@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTicket | Session 3 - Colors, Backgrounds, Fonts, and Typography</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === CSS VARIABLES & THEME === */
+        :root {
+            --bg-body: #0b0f19;
+            --bg-card: #151b2b;
+            --bg-code: #0d1117;
+            --bg-code-header: #1e293b;
+            
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            
+            --accent-cyan: #06b6d4;
+            --accent-cyan-hover: #0891b2;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-yellow: #f59e0b;
+            --accent-pink: #ec4899;
+            
+            --border-color: #334155;
+            
+            --font-main: 'Inter', sans-serif;
+            --font-code: 'Fira Code', monospace;
+            
+            --radius-lg: 12px;
+            --radius-md: 8px;
+            --radius-sm: 4px;
+            
+            --transition: all 0.3s ease;
+        }
+
+        /* === GLOBAL STYLES === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* === TYPOGRAPHY === */
+        h1, h2, h3, h4 {
+            font-weight: 800;
+            line-height: 1.3;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 2.5rem; text-align: center; }
+        h2 { 
+            font-size: 1.75rem; 
+            color: var(--accent-cyan); 
+            border-bottom: 2px solid var(--border-color); 
+            padding-bottom: 0.5rem; 
+            margin-top: 1.5rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+        }
+        h3 { font-size: 1.25rem; color: var(--accent-blue); margin-top: 1.5rem; }
+
+        p { margin-bottom: 1.2rem; }
+        ul, ol { margin-bottom: 1.2rem; margin-left: 2rem; }
+        li { margin-bottom: 0.5rem; }
+        
+        strong { color: var(--accent-cyan); }
+        em { color: var(--accent-pink); font-style: normal; font-weight: bold; }
+
+        /* Inline Code */
+        code:not(pre code) {
+            background-color: rgba(6, 182, 212, 0.15);
+            color: var(--accent-cyan);
+            padding: 0.2rem 0.4rem;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-code);
+            font-size: 0.9em;
+        }
+
+        /* === LAYOUT === */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0b0f19 0%, #1e293b 100%);
+            padding: 3rem 1rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-blue);
+            margin-bottom: 2rem;
+        }
+
+        .logo-container { margin-bottom: 1.5rem; }
+        .logo-container img { max-height: 80px; transition: var(--transition); }
+        .logo-container img:hover { transform: scale(1.05); }
+
+        .course-title {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        /* Cards (Learning Sections) */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-blue));
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: #475569;
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        /* === VISUAL DIAGRAMS === */
+        .diagram-container {
+            background-color: var(--bg-code);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            border: 1px dashed var(--border-color);
+            overflow-x: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .diagram-container svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* === CODE BLOCKS === */
+        .code-window {
+            background-color: var(--bg-code);
+            border-radius: var(--radius-md);
+            margin: 1.5rem 0;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .code-header {
+            background-color: var(--bg-code-header);
+            padding: 0.6rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mac-dots { display: flex; gap: 6px; }
+        .mac-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #f59e0b; }
+        .dot-green { background-color: #10b981; }
+
+        .btn-copy {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--text-muted);
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-main);
+            font-weight: 600;
+        }
+
+        .btn-copy:hover {
+            background-color: rgba(6, 182, 212, 0.1);
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+
+        .btn-copy.copied {
+            background-color: var(--accent-green);
+            color: #fff;
+            border-color: var(--accent-green);
+        }
+
+        pre {
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        pre code {
+            font-family: var(--font-code);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        /* Syntax Highlighting */
+        .token-tag { color: #ec4899; }       /* Pink for HTML tags */
+        .token-attr { color: #f59e0b; }      /* Yellow for HTML attributes */
+        .token-string { color: #10b981; }    /* Green for strings */
+        .token-selector { color: #8b5cf6; }  /* Purple for CSS selectors */
+        .token-property { color: #3b82f6; }  /* Blue for CSS properties */
+        .token-value { color: #f59e0b; }     /* Yellow for CSS values */
+        .token-comment { color: #64748b; font-style: italic; } /* Gray for comments */
+
+        /* === INTERACTIVE DEMOS === */
+        .interactive-demo {
+            background-color: #1e293b;
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            margin: 1.5rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .demo-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            background-color: #ffffff;
+            color: #0f172a;
+            border-radius: var(--radius-sm);
+            transition: all 0.4s ease;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .demo-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-demo {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--accent-blue);
+            padding: 0.6rem 1.2rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-demo:hover, .btn-demo.active {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        /* === EXERCISES & HINTS === */
+        .exercise-box {
+            background-color: rgba(59, 130, 246, 0.05);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .challenge-box {
+            background-color: rgba(245, 158, 11, 0.05);
+            border-left: 4px solid var(--accent-yellow);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .btn-hint {
+            background-color: #1e293b;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-hint:hover {
+            background-color: #334155;
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .hint-content {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: rgba(6, 182, 212, 0.05);
+            border-radius: var(--radius-sm);
+            border: 1px dashed var(--accent-cyan);
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Collapsible Sections */
+        .collapsible-btn {
+            background: transparent;
+            color: var(--accent-cyan);
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 0;
+            width: 100%;
+            text-align: left;
+            margin-top: 0.5rem;
+        }
+
+        .collapsible-btn::before {
+            content: '▶';
+            font-size: 0.8em;
+            transition: transform 0.2s;
+        }
+
+        .collapsible-btn.active::before {
+            transform: rotate(90deg);
+        }
+
+        .collapsible-content {
+            display: none;
+            padding: 1rem;
+            background-color: rgba(30, 41, 59, 0.5);
+            border-left: 2px solid var(--accent-cyan);
+            border-radius: 0 0 var(--radius-md) 0;
+            margin-top: 0.5rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === NAVIGATION & FOOTER === */
+        .session-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-btn {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: bold;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            text-align: center;
+            flex: 1;
+            margin: 0 0.5rem;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            background-color: #05080f;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.5rem; }
+            .session-nav { flex-direction: column; gap: 1rem; }
+            .nav-btn { margin: 0; width: 100%; }
+            .demo-controls { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="../logo.png" alt="TechTicket Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'250\' height=\'60\'><text x=\'10\' y=\'45\' font-family=\'Arial\' font-size=\'35\' font-weight=\'bold\' fill=\'%2306b6d4\'><tspan fill=\'%23f8fafc\'&gt;Tech&lt;/tspan&gt;Ticket</text></svg>'">
+        </div>
+        <div class="course-title">CSS Fundamentals and Modern Layouts</div>
+        <h1>Session 3 — Colors, Backgrounds, Fonts, and Typography</h1>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>🎯 Session Overview</h2>
+            <p>Welcome to Session 3! Now that you know how to target HTML elements using CSS selectors, it's time to make them look beautiful.</p>
+            <p>A website without colors and fonts looks like a boring text document from 1995. In this session, you will learn how to:</p>
+            <ul>
+                <li>Use different <strong>Color Formats</strong> to paint your text and backgrounds.</li>
+                <li>Make colors see-through using <strong>Transparency (RGBA)</strong>.</li>
+                <li>Change the style of your text using <strong>Fonts</strong> and Google Fonts.</li>
+                <li>Improve readability using <strong>Typography</strong> spacing rules.</li>
+            </ul>
+        </section>
+
+        <section class="card" style="border-left: 4px solid var(--accent-yellow);">
+            <h3 style="margin-top: 0; color: var(--accent-yellow);">⏪ Quick Recap: Session 2</h3>
+            <p>Let's remember how we aim our CSS rules:</p>
+            <ul>
+                <li><strong>Class Selectors (<code>.card</code>):</strong> Reusable labels (10 points of Specificity).</li>
+                <li><strong>ID Selectors (<code>#header</code>):</strong> Unique labels (100 points of Specificity).</li>
+                <li><strong>Pseudo-classes (<code>:hover</code>):</strong> Triggers styles when the user interacts with the element.</li>
+                <li><strong>The Cascade:</strong> If rules tie, the one written last wins!</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>🎨 CSS Colors: Painting the Web</h2>
+            <p>The easiest property in CSS is <code>color</code>. It changes the color of the text inside an element.</p>
+            
+            <div class="code-window">
+<pre><code><span class="token-selector">p</span> {
+    <span class="token-property">color</span>: <span class="token-value">red</span>;
+}</code></pre>
+            </div>
+
+            <p>But typing "red" or "blue" is limiting. What if you want a specific shade of <em>neon cyan</em>? CSS gives us three main ways to write colors:</p>
+
+            <h3>1. Color Names</h3>
+            <p>CSS knows about 140 basic color names like <code>red</code>, <code>blue</code>, <code>green</code>, and even weird ones like <code>tomato</code> or <code>dodgerblue</code>.</p>
+
+            <h3>2. HEX Colors (Hexadecimal)</h3>
+            <p>This is the most popular format for professional designers. It starts with a hashtag <code>#</code> followed by 6 letters and numbers. It represents the mix of Red, Green, and Blue.</p>
+            <div class="code-window">
+<pre><code><span class="token-selector">h1</span> {
+    <span class="token-property">color</span>: <span class="token-value">#ff0000</span>; <span class="token-comment">/* This is pure red */</span>
+    <span class="token-property">color</span>: <span class="token-value">#00f0ff</span>; <span class="token-comment">/* This is bright cyan */</span>
+}</code></pre>
+            </div>
+
+            <h3>3. RGB and RGBA (Transparency)</h3>
+            <p>RGB stands for Red, Green, Blue. You mix values from 0 to 255. <br><strong>RGBA</strong> adds an "Alpha" channel at the end, which controls <em>transparency</em> (from 0.0 invisible to 1.0 solid).</p>
+            <div class="code-window">
+<pre><code><span class="token-selector">h2</span> {
+    <span class="token-property">color</span>: <span class="token-value">rgb(255, 0, 0)</span>; <span class="token-comment">/* Solid red */</span>
+    <span class="token-property">color</span>: <span class="token-value">rgba(255, 0, 0, 0.5)</span>; <span class="token-comment">/* 50% see-through red */</span>
+}</code></pre>
+            </div>
+
+            <div class="diagram-container">
+                <h4 style="color: var(--text-muted); margin-bottom: -10px;">Color Formats Explained</h4>
+                <svg width="600" height="150" viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="50" y="40" width="140" height="60" rx="8" fill="#ec4899"/>
+                    <text x="120" y="65" fill="#fff" font-family="sans-serif" font-weight="bold" text-anchor="middle">HEX</text>
+                    <text x="120" y="85" fill="#fff" font-family="monospace" text-anchor="middle">#ec4899</text>
+                    
+                    <rect x="230" y="40" width="140" height="60" rx="8" fill="#3b82f6"/>
+                    <text x="300" y="65" fill="#fff" font-family="sans-serif" font-weight="bold" text-anchor="middle">RGB</text>
+                    <text x="300" y="85" fill="#fff" font-family="monospace" text-anchor="middle">rgb(59,130,246)</text>
+
+                    <rect x="410" y="40" width="140" height="60" rx="8" fill="rgba(16, 185, 129, 0.5)" stroke="#10b981" stroke-width="2"/>
+                    <text x="480" y="65" fill="#fff" font-family="sans-serif" font-weight="bold" text-anchor="middle">RGBA</text>
+                    <text x="480" y="85" fill="#fff" font-family="monospace" text-anchor="middle">rgba(16,185,129,0.5)</text>
+                </svg>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🖼️ Background Styling</h2>
+            <p>While <code>color</code> changes the text, <code>background-color</code> paints the box behind the text.</p>
+            
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="mac-dot dot-red"></div><div class="mac-dot dot-yellow"></div><div class="mac-dot dot-green"></div></div>
+                    <button class="btn-copy" onclick="copyCode('code-bg', this)">Copy Code</button>
+                </div>
+<pre id="code-bg"><code><span class="token-selector">body</span> {
+    <span class="token-property">background-color</span>: <span class="token-value">#111111</span>; <span class="token-comment">/* Very dark gray */</span>
+}
+
+<span class="token-selector">.highlight-box</span> {
+    <span class="token-property">background-color</span>: <span class="token-value">rgba(0, 255, 255, 0.2)</span>;
+    <span class="token-property">color</span>: <span class="token-value">white</span>;
+}</code></pre>
+            </div>
+
+            <p>You can also use images as backgrounds instead of flat colors! Modern websites use these three properties together:</p>
+            <ul>
+                <li><code>background-image: url('space.jpg');</code> - Loads the picture.</li>
+                <li><code>background-size: cover;</code> - Forces the image to stretch and fill the whole box without looking squished.</li>
+                <li><code>background-position: center;</code> - Keeps the middle of the image visible if the box changes size.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>✨ Interactive Demo: The Paint Bucket</h2>
+            <p>Click the buttons below to change the background and text color of the demo box using different formats!</p>
+            
+            <div class="interactive-demo">
+                <div id="demoBox1" class="demo-box" style="background-color: #e2e8f0; color: #0f172a;">
+                    Style Me!
+                </div>
+                
+                <div class="demo-controls">
+                    <button class="btn-demo" onclick="applyDemoStyle('demoBox1', 'tomato', 'white')">Name (Tomato)</button>
+                    <button class="btn-demo" onclick="applyDemoStyle('demoBox1', '#8b5cf6', 'white')">HEX (#8b5cf6)</button>
+                    <button class="btn-demo" onclick="applyDemoStyle('demoBox1', 'rgba(16, 185, 129, 0.3)', '#064e3b')">RGBA (Transparent Green)</button>
+                    <button class="btn-demo" onclick="applyDemoStyle('demoBox1', '#e2e8f0', '#0f172a')">Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🔤 Fonts in CSS</h2>
+            <p>Different fonts give a website its personality. A news website needs a clean, serious font. A gaming website might want a futuristic, blocky font.</p>
+            <p>We change the font using the <code>font-family</code> property.</p>
+
+            <div class="code-window">
+<pre><code><span class="token-selector">body</span> {
+    <span class="token-property">font-family</span>: <span class="token-value">"Helvetica", Arial, sans-serif</span>;
+}</code></pre>
+            </div>
+
+            <button class="collapsible-btn" onclick="toggleElement('explain-fallback')">Why are there multiple fonts listed?</button>
+            <div id="explain-fallback" class="collapsible-content">
+                <p>This is called a <strong>Font Fallback</strong>. The browser reads from left to right:</p>
+                <ol>
+                    <li>"Do I have Helvetica installed on my computer?" If yes, use it.</li>
+                    <li>If no, "Do I have Arial?" If yes, use it.</li>
+                    <li>If no, just use any generic <code>sans-serif</code> (fonts without little feet on the letters) that I have.</li>
+                </ol>
+            </div>
+
+            <h3>Using Google Fonts</h3>
+            <p>What if you want a super cool font that nobody has installed on their computer? You can borrow it from Google for free!</p>
+            <ol>
+                <li>Go to <em>fonts.google.com</em>, find a font, and copy the <code>&lt;link&gt;</code> tag they provide.</li>
+                <li>Paste that link into the <code>&lt;head&gt;</code> of your HTML file.</li>
+                <li>Use the exact <code>font-family</code> name they tell you in your CSS!</li>
+            </ol>
+            
+            <div style="font-family: 'Pacifico', cursive; font-size: 2rem; color: var(--accent-pink); text-align: center; margin: 1rem 0;">
+                This text uses a Google Font called 'Pacifico'!
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>📏 Typography: Making Text Readable</h2>
+            <p>Typography is the art of arranging text. Even if you pick a cool font, if the words are squished together, nobody will read it.</p>
+            <p>Here are the 4 essential properties to make your text look professional:</p>
+
+            <div class="diagram-container">
+                <svg width="600" height="200" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg">
+                    <text x="50" y="40" fill="#3b82f6" font-family="monospace" font-weight="bold">font-size: 24px;</text>
+                    <text x="50" y="60" fill="#94a3b8" font-family="sans-serif" font-size="14">Makes the text bigger or smaller.</text>
+
+                    <text x="50" y="100" fill="#3b82f6" font-family="monospace" font-weight="bold">font-weight: bold;</text>
+                    <text x="50" y="120" fill="#94a3b8" font-family="sans-serif" font-size="14">Controls the thickness (normal, bold, 900).</text>
+
+                    <text x="350" y="40" fill="#ec4899" font-family="monospace" font-weight="bold">line-height: 1.6;</text>
+                    <text x="350" y="60" fill="#94a3b8" font-family="sans-serif" font-size="14">Space between lines of text.</text>
+
+                    <text x="350" y="100" fill="#ec4899" font-family="monospace" font-weight="bold">text-align: center;</text>
+                    <text x="350" y="120" fill="#94a3b8" font-family="sans-serif" font-size="14">Aligns text (left, center, right).</text>
+                </svg>
+            </div>
+
+            <div class="code-window">
+                <div class="code-header">
+                    <div class="mac-dots"><div class="mac-dot dot-red"></div><div class="mac-dot dot-yellow"></div><div class="mac-dot dot-green"></div></div>
+                    <button class="btn-copy" onclick="copyCode('code-typo', this)">Copy Code</button>
+                </div>
+<pre id="code-typo"><code><span class="token-selector">h1</span> {
+    <span class="token-property">font-size</span>: <span class="token-value">36px</span>;
+    <span class="token-property">font-weight</span>: <span class="token-value">bold</span>;
+    <span class="token-property">text-align</span>: <span class="token-value">center</span>;
+    <span class="token-property">letter-spacing</span>: <span class="token-value">2px</span>; <span class="token-comment">/* Spreads letters apart */</span>
+}
+
+<span class="token-selector">p</span> {
+    <span class="token-property">line-height</span>: <span class="token-value">1.6</span>; <span class="token-comment">/* 1.6x the normal space between lines */</span>
+    <span class="token-property">text-decoration</span>: <span class="token-value">underline</span>; <span class="token-comment">/* Underlines the text */</span>
+}</code></pre>
+            </div>
+            
+            <p><em>Pro Tip: Setting <code>line-height: 1.5</code> or <code>1.6</code> on your body element instantly makes paragraphs 10x easier to read!</em></p>
+        </section>
+
+        <section class="card">
+            <h2>🏋️‍♂️ Practice Exercises</h2>
+            <p>Open your code editor. Make sure your HTML has an <code>h1</code>, a <code>p</code>, and your CSS file is linked!</p>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 1: Paint the Title</h4>
+                <p>Target all <code>h1</code> headings. Change their text color to a HEX code of your choice (Search "Color Picker" on Google to find one!).</p>
+                <button class="btn-hint" onclick="toggleElement('hint1')">💡 Show Hint</button>
+                <div id="hint1" class="hint-content">
+                    <code>h1 { color: #ff00ff; }</code>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 2: Set the Stage</h4>
+                <p>Target the <code>body</code> element. Give the entire page a dark background color, and make all the text inside it white.</p>
+                <button class="btn-hint" onclick="toggleElement('hint2')">💡 Show Hint</button>
+                <div id="hint2" class="hint-content">
+                    <code>body { background-color: #222222; color: white; }</code>
+                </div>
+            </div>
+
+            <div class="exercise-box">
+                <h4 style="color: var(--accent-blue);">Exercise 3: Make it Readable</h4>
+                <p>Target your paragraphs (<code>p</code>). Change their font to Arial, make the font size 18px, and increase the line-height to 1.6.</p>
+                <button class="btn-hint" onclick="toggleElement('hint3')">💡 Show Hint</button>
+                <div id="hint3" class="hint-content">
+                    <code>p { font-family: Arial; font-size: 18px; line-height: 1.6; }</code>
+                </div>
+            </div>
+        </section>
+
+        <section class="card challenge-box">
+            <h4>🔥 Mini Challenge: The Glass Text</h4>
+            <p>Create a giant <code>h1</code> heading that says "GHOST".</p>
+            <p><strong>Your Goal:</strong> Make the text <em>semi-transparent</em> so that you can kind of see the background color through the letters. Use the RGBA format!</p>
+            
+            <button class="btn-hint" onclick="toggleElement('hint4')" style="border-color: var(--accent-yellow); color: var(--accent-yellow);">👀 Show Solution</button>
+            <div id="hint4" class="hint-content" style="border-color: var(--accent-yellow);">
+                Set the A (Alpha) value to 0.5 for 50% transparency.<br>
+                <code>h1 { color: rgba(255, 255, 255, 0.5); }</code>
+            </div>
+        </section>
+
+        <section class="card" style="border-left: 4px solid var(--accent-green);">
+            <h2 style="color: var(--accent-green); border-bottom-color: var(--border-color);">🏠 Homework Project: Styled Profile Page</h2>
+            <p>Build a beautiful personal profile webpage using everything we learned today!</p>
+            <ul>
+                <li><strong>HTML:</strong> Include an <code>h1</code> for your name, an <code>h2</code> subtitle, and two paragraphs about yourself.</li>
+                <li><strong>CSS Background:</strong> Give the <code>body</code> a dark background color.</li>
+                <li><strong>CSS Colors:</strong> Make your name (h1) a bright accent color using a HEX code.</li>
+                <li><strong>CSS Typography:</strong> Go to Google Fonts, pick a cool font for your headings, and a clean font for your paragraphs. Set the paragraph <code>line-height</code> to 1.6.</li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>📝 Session Summary</h2>
+            <ul>
+                <li><strong>Colors</strong> can be written as names (<code>red</code>), HEX codes (<code>#ff0000</code>), or RGB (<code>rgb(255,0,0)</code>).</li>
+                <li><strong>RGBA</strong> allows you to make colors transparent by changing the Alpha value (0.0 to 1.0).</li>
+                <li><code>color</code> changes text, while <code>background-color</code> changes the box behind it.</li>
+                <li><code>font-family</code> changes the font. You can import beautiful custom fonts from <strong>Google Fonts</strong>.</li>
+                <li><strong>Typography</strong> properties like <code>font-size</code>, <code>font-weight</code>, and <code>line-height</code> are critical for making text easy to read.</li>
+            </ul>
+        </section>
+
+        <div class="session-nav">
+            <a href="session2.html" class="nav-btn">⬅ Previous Session</a>
+            <a href="session4.html" class="nav-btn">Next Session ➡</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div style="margin-bottom: 1rem;">
+            <img src="../logo.png" alt="TechTicket Logo" style="max-height: 40px;" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'150\' height=\'30\'><text x=\'5\' y=\'22\' font-family=\'Arial\' font-size=\'20\' font-weight=\'bold\' fill=\'%2306b6d4\'><tspan fill=\'%23f8fafc\'&gt;Tech&lt;/tspan&gt;Ticket</text></svg>'">
+        </div>
+        <p>© TechTicket Academy — Educational material for TechTicket students only. Redistribution is not allowed.</p>
+    </footer>
+
+    <script>
+        // 1. Copy Code Functionality
+        function copyCode(elementId, btn) {
+            const codeEl = document.getElementById(elementId);
+            const text = codeEl.innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "Copied! ✓";
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        // 2. Toggle Elements (Hints & Expandables)
+        function toggleElement(id) {
+            const el = document.getElementById(id);
+            if (el.style.display === "block") {
+                el.style.display = "none";
+            } else {
+                el.style.display = "block";
+            }
+            
+            // If it's a collapsible button, toggle the arrow rotation
+            const btn = el.previousElementSibling;
+            if(btn && btn.classList.contains('collapsible-btn')) {
+                btn.classList.toggle('active');
+            }
+        }
+
+        // 3. Interactive Demo Logic (Color Styling)
+        function applyDemoStyle(boxId, bgColor, textColor) {
+            const target = document.getElementById(boxId);
+            
+            target.style.backgroundColor = bgColor;
+            target.style.color = textColor;
+            
+            if(bgColor === '#e2e8f0') {
+                target.innerText = "Style Me!";
+            } else {
+                target.innerText = "Looking good!";
+            }
+        }
+    </script>
+</body>
+</html>

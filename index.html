@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Fundamentals and Modern Layouts | TechTicket Academy</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           CSS VARIABLES & THEME SETUP
+           ========================================================================== */
+        :root {
+            /* Core Colors */
+            --bg-main: #060b14;
+            --bg-surface: #0f172a;
+            --bg-surface-hover: #1e293b;
+            --bg-code: #020617;
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            
+            --accent-cyan: #06b6d4;
+            --accent-blue: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 100%);
+            
+            --border-color: #334155;
+            
+            /* Typography */
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-code: 'Fira Code', monospace;
+            
+            /* Shadows & Effects */
+            --shadow-glow: 0 0 20px rgba(6, 182, 212, 0.4);
+            --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==========================================================================
+           GLOBAL RESETS & BASE STYLES
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Background Pattern */
+        .bg-pattern {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-image: 
+                linear-gradient(rgba(51, 65, 85, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(51, 65, 85, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+        }
+
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           BUTTONS & INTERACTIVE ELEMENTS
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: none;
+            font-family: var(--font-sans);
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent-cyan);
+            border: 2px solid var(--accent-cyan);
+        }
+
+        .btn-outline:hover {
+            background: rgba(6, 182, 212, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           HEADER & NAVIGATION
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(6, 11, 20, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        header:not(.scrolled) {
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            height: 45px;
+            width: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        .course-badge {
+            display: none;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-cyan);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @media (min-width: 768px) {
+            .course-badge { display: block; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-cyan);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           HERO SECTION
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-family: var(--font-code);
+            color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* ==========================================================================
+           COURSE OVERVIEW
+           ========================================================================== */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .overview-card {
+            background: var(--bg-surface);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .overview-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            background: var(--bg-surface-hover);
+            box-shadow: var(--shadow-card);
+        }
+
+        .overview-icon {
+            font-size: 2.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .overview-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .overview-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* ==========================================================================
+           LEARNING PATH (TIMELINE)
+           ========================================================================== */
+        .timeline-section {
+            background-color: rgba(15, 23, 42, 0.5);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 4rem auto 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: var(--border-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item.left { left: 0; text-align: right; }
+        .timeline-item.right { left: 50%; }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--bg-main);
+            border: 4px solid var(--accent-cyan);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .timeline-item.right::after { left: -10px; }
+
+        .timeline-content {
+            padding: 1.5rem;
+            background-color: var(--bg-surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+        }
+
+        .timeline-content:hover {
+            border-color: var(--accent-blue);
+            transform: scale(1.02);
+        }
+
+        .timeline-content h3 { color: var(--accent-cyan); margin-bottom: 0.5rem; font-size: 1.2rem; }
+        .timeline-content p { color: var(--text-secondary); margin-bottom: 0; font-size: 0.95rem; }
+        .timeline-phase { 
+            display: inline-block; 
+            font-family: var(--font-code); 
+            font-size: 0.8rem; 
+            color: var(--accent-blue); 
+            background: rgba(59, 130, 246, 0.1); 
+            padding: 0.2rem 0.6rem; 
+            border-radius: 4px; 
+            margin-bottom: 0.5rem; 
+        }
+
+        /* ==========================================================================
+           COURSE SESSIONS
+           ========================================================================== */
+        .sessions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .session-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .session-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: var(--accent-gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .session-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--border-light);
+        }
+
+        .session-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .session-num {
+            font-family: var(--font-code);
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .session-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .session-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            flex-grow: 1;
+            margin-bottom: 2rem;
+        }
+
+        .session-card .btn {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        /* ==========================================================================
+           ABOUT TECHTICKET & CTA
+           ========================================================================== */
+        .about-cta-section {
+            background: radial-gradient(circle at center, #1e293b 0%, var(--bg-main) 100%);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .about-content i {
+            font-size: 3rem;
+            color: var(--accent-blue);
+        }
+
+        /* ==========================================================================
+           FOOTER
+           ========================================================================== */
+        footer {
+            background: #020617;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-logo {
+            max-height: 50px;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-logo:hover {
+            opacity: 1;
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* ==========================================================================
+           ANIMATIONS & REVEAL EFFECTS
+           ========================================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           RESPONSIVE DESIGN
+           ========================================================================== */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.8rem; }
+            
+            /* Timeline adjustments for tablet/mobile */
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 0; text-align: left; }
+            .timeline-item.left { text-align: left; }
+            .timeline-item.right { left: 0; }
+            .timeline-item.left::after, .timeline-item.right::after { left: 21px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.4s ease-in-out;
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero { padding-top: 120px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-buttons { flex-direction: column; }
+            
+            .overview-grid, .sessions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="brand">
+                <img src="logo.png" alt="TechTicket Logo" class="logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'45\'><text x=\'0\' y=\'35\' font-family=\'Arial\' font-size=\'30\' font-weight=\'bold\' fill=\'%2306b6d4\'><tspan fill=\'%23f8fafc\'&gt;Tech&lt;/tspan&gt;Ticket</text></svg>'">
+                <span class="course-badge">CSS Course</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#overview" class="nav-link">About Course</a></li>
+                <li><a href="#path" class="nav-link">Learning Path</a></li>
+                <li><a href="#sessions" class="nav-link">Sessions</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-glow"></div>
+        <div class="container hero-content">
+            <span class="hero-tag reveal">&lt;style&gt; Your World &lt;/style&gt;</span>
+            <h1 class="reveal">CSS Fundamentals and <br>Modern Layouts</h1>
+            <p class="reveal">Learn how to design beautiful, responsive websites using CSS. From basic styling to advanced Flexbox and Grid layouts, master the visual language of the web.</p>
+            <div class="hero-buttons reveal">
+                <a href="#sessions" class="btn btn-primary">
+                    Start Learning <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="#overview" class="btn btn-outline">
+                    Course Details
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="overview" class="container">
+        <h2 class="section-title reveal">What You Will Learn</h2>
+        <p class="section-subtitle reveal">Dive deep into modern CSS techniques and build the skills required to design professional web interfaces.</p>
+
+        <div class="overview-grid">
+            <div class="overview-card reveal">
+                <i class="fas fa-bullseye overview-icon"></i>
+                <h3>Selectors & Cascade</h3>
+                <p>Master how to target specific HTML elements and understand how browsers prioritize conflicting styles.</p>
+            </div>
+            <div class="overview-card reveal">
+                <i class="fas fa-palette overview-icon"></i>
+                <h3>Colors & Typography</h3>
+                <p>Bring your sites to life with modern color systems, Google Fonts, and readable text formatting.</p>
+            </div>
+            <div class="overview-card reveal">
+                <i class="fas fa-box-open overview-icon"></i>
+                <h3>The Box Model</h3>
+                <p>Understand how every element takes up space using margins, padding, borders, and dimensions.</p>
+            </div>
+            <div class="overview-card reveal">
+                <i class="fas fa-columns overview-icon"></i>
+                <h3>Flexbox Layouts</h3>
+                <p>Align elements flawlessly in rows or columns using the flexible box layout module.</p>
+            </div>
+            <div class="overview-card reveal">
+                <i class="fas fa-border-all overview-icon"></i>
+                <h3>CSS Grid</h3>
+                <p>Design complex, two-dimensional web layouts easily without relying on messy hacks.</p>
+            </div>
+            <div class="overview-card reveal">
+                <i class="fas fa-mobile-alt overview-icon"></i>
+                <h3>Responsive Design</h3>
+                <p>Use media queries to ensure your websites look perfect on desktop, tablet, and mobile screens.</p>
+            </div>
+            <div class="overview-card reveal">
+                <i class="fas fa-magic overview-icon"></i>
+                <h3>Animations</h3>
+                <p>Add polish and interactivity with smooth hover transitions, transforms, and keyframe animations.</p>
+            </div>
+            <div class="overview-card reveal">
+                <i class="fas fa-laptop-code overview-icon"></i>
+                <h3>Final Project</h3>
+                <p>Combine all your new skills to design, code, and style a complete responsive personal website.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="path" class="timeline-section">
+        <div class="container">
+            <h2 class="section-title reveal">The Learning Journey</h2>
+            <p class="section-subtitle reveal">A structured step-by-step path from styling basics to advanced layouts.</p>
+
+            <div class="timeline">
+                <div class="timeline-item left reveal">
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 1: Basics</span>
+                        <h3>The Foundations</h3>
+                        <p>Sessions 1-3. Understand how CSS connects to HTML, master selectors, and style typography and colors.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right reveal">
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 2: Structure</span>
+                        <h3>Space & Alignment</h3>
+                        <p>Sessions 4-6. Master the Box Model to control spacing, then learn modern layout systems: Flexbox and Grid.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left reveal">
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 3: Adaptability</span>
+                        <h3>Responsive Web</h3>
+                        <p>Session 7. Learn to use Media Queries so your designs adapt perfectly to mobile phones and tablets.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right reveal">
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 4: Motion</span>
+                        <h3>Interactivity</h3>
+                        <p>Sessions 8-9. Bring your site to life with smooth hover transitions, transforms, and custom keyframe animations.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left reveal">
+                    <div class="timeline-content">
+                        <span class="timeline-phase">Phase 5: Mastery</span>
+                        <h3>The Final Build</h3>
+                        <p>Session 10. Combine everything you've learned to build a complete, responsive, animated personal website.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sessions" class="container">
+        <h2 class="section-title reveal">Course Sessions</h2>
+        <p class="section-subtitle reveal">Access your interactive lessons. Each session contains visual explanations, code breakdowns, and practical exercises.</p>
+
+        <div class="sessions-grid">
+            <div class="session-card reveal">
+                <span class="session-num">Session 01</span>
+                <h3>Introduction to CSS and Styling the Web</h3>
+                <p>Learn what CSS is, how it separates design from HTML structure, and the basic syntax to start styling.</p>
+                <a href="sessions/session1.html" class="btn btn-outline">Open Session <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="session-card reveal">
+                <span class="session-num">Session 02</span>
+                <h3>CSS Selectors, Specificity, and Cascade</h3>
+                <p>Understand how to target specific HTML elements accurately and how browsers decide which rules to apply.</p>
+                <a href="sessions/session2.html" class="btn btn-outline">Open Session <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="session-card reveal">
+                <span class="session-num">Session 03</span>
+                <h3>Colors, Backgrounds, and Typography</h3>
+                <p>Make text beautiful and readable using HEX colors, Google Fonts, and typography spacing properties.</p>
+                <a href="sessions/session3.html" class="btn btn-outline">Open Session <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="session-card reveal">
+                <span class="session-num">Session 04</span>
+                <h3>CSS Box Model and Spacing</h3>
+                <p>Master the most important concept in CSS layout: controlling margins, borders, padding, and content size.</p>
+                <a href="sessions/session4.html" class="btn btn-outline">Open Session <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="session-card reveal">
+                <span class="session-num">Session 05</span>
+                <h3>Flexbox Layout System</h3>
+                <p>Learn the modern way to align and distribute items in rows and columns perfectly using Flexbox.</p>
+                <a href="sessions/session5.html" class="btn btn-outline">Open Session <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="session-card reveal">
+                <span class="session-num">Session 06</span>
+                <h3>CSS Grid Layout System</h3>
+                <p>Build complex, two-dimensional page layouts quickly and easily using the powerful CSS Grid system.</p>
+                <a href="sessions/session6.html" class="btn btn-outline">Open Session <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="session-card reveal">
+                <span class="session-num">Session 07</span>
+                <h3>Responsive Design and Media Queries</h3>
+                <p>Ensure your website looks amazing on desktops, tablets, and mobile phones by making it responsive.</p>
+                <a href="sessions/session7.html" class="btn btn-outline">Open Session <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="session-card reveal">
+                <span class="session-num">Session 08</span>
+                <h3>CSS Transforms and Transitions</h3>
+                <p>Add interactive polish to your site by moving, scaling, and smoothly transitioning elements on hover.</p>
+                <a href="sessions/session8.html" class="btn btn-outline">Open Session <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="session-card reveal">
+                <span class="session-num">Session 09</span>
+                <h3>CSS Animations with Keyframes</h3>
+                <p>Take full control of motion. Learn how to create continuous, multi-step animations from scratch.</p>
+                <a href="sessions/session9.html" class="btn btn-outline">Open Session <i class="fas fa-chevron-right"></i></a>
+            </div>
+
+            <div class="session-card reveal" style="border-color: var(--accent-blue); box-shadow: 0 0 20px rgba(59,130,246,0.15);">
+                <span class="session-num" style="color: var(--accent-blue);">Session 10</span>
+                <h3>Final Responsive Website Project</h3>
+                <p>The Grand Finale. Combine HTML and all your new CSS skills to design and build a complete personal website.</p>
+                <a href="sessions/session10.html" class="btn btn-primary">Start Project <i class="fas fa-rocket"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-cta-section">
+        <div class="container about-content reveal">
+            <i class="fas fa-code"></i>
+            <h2 class="section-title" style="font-size: 2.2rem; margin-bottom: 1.5rem;">Built by TechTicket Academy</h2>
+            <p>TechTicket helps students learn programming and web development through interactive lessons and practical projects. We believe coding is a superpower, and we are dedicated to turning absolute beginners into confident builders.</p>
+            <p style="margin-bottom: 2.5rem;">Ready to start your styling journey?</p>
+            
+            <a href="sessions/session1.html" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                Start Session 1 <i class="fas fa-play" style="margin-left: 8px;"></i>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <img src="logo.png" alt="TechTicket Logo" class="footer-logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'40\'><text x=\'0\' y=\'30\' font-family=\'Arial\' font-size=\'24\' font-weight=\'bold\' fill=\'%2394a3b8\'&gt;TechTicket&lt;/text&gt;</svg>'">
+            <div class="copyright">
+                © TechTicket Academy — Educational material for TechTicket students only. Redistribution is not allowed.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // 2. Sticky Header Shrink Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 3. Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger once on load
+
+        // 4. Smooth Scrolling adjustment for fixed header
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerOffset = 80; // Adjust based on header height
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
